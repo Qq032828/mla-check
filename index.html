@@ -2389,7 +2389,7 @@ try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1&&Date.now()-o.t<
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch{}};
 const put=(s,i,c)=>s.slice(0,i)+c+s.slice(i+1);
 const count=(r,c)=>[...r.s,...r.h].filter(x=>x===c).length;
-const pack=r=>[1,Math.round(r.t/6e4),r.model.replace('iPhone ','~'),r.cap,r.s,r.h,r.f.join(''),r.bat,r.imei,r.note,r.store,r.staff,...CHECKS.map((c,i)=>r.d[c[0]]&&(r.s[i]==='f'||/疑似|沒測|只看/.test(r.d[c[0]]))?[i,r.d[c[0]]]:null).filter(Boolean)];
+const pack=r=>[1,Math.round(r.t/6e4),r.model.replace('iPhone ','~'),r.cap,r.s,r.h,r.f.join(''),r.bat,r.imei,r.note,r.store,r.staff,...CHECKS.map((c,i)=>r.d[c[0]]&&(r.s[i]==='f'||/疑似|沒測|沒看|只看/.test(r.d[c[0]]))?[i,r.d[c[0]]]:null).filter(Boolean)];
 const unpack=a=>({v:a[0],t:a[1]*6e4,model:String(a[2]).replace('~','iPhone '),cap:a[3],s:a[4],h:a[5],f:[...String(a[6])].map(Number),bat:a[7],imei:a[8],note:a[9],store:a[10],staff:a[11],d:Object.fromEntries(a.slice(12).filter(x=>CHECKS[x?.[0]]).map(x=>[CHECKS[x[0]][0],x[1]]))});
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(pack(o)));let s='';for(const c of b)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=s=>unpack(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));
@@ -2413,7 +2413,7 @@ function home(){
   const cap=el('select',{id:'cap',onchange:e=>{R.cap=e.target.value;save()}},el('option',{value:''},'請選容量'),['64 GB','128 GB','256 GB','512 GB','1 TB','2 TB'].map(opt));cap.value=R.cap;
   const fdone=R.f.filter(Boolean).length+(R.bat?1:0),hdone=[...R.h].filter(c=>c!=='-').length;
   show(el('p',{class:'dim'},SHOP),el('h1',{},'iPhone 驗機'),
-    FULL||R.s.includes('p')?null:el('details',{class:'note',style:'margin-top:16px'},el('summary',{},'先加入主畫面，可以全螢幕測'),el('ol',{},el('li',{},'按 Safari 的分享按鈕'),el('li',{},'選「加入主畫面」，再按「加入」'),el('li',{},'從主畫面打開「網頁驗機」')),el('p',{class:'dim small'},'這樣沒有網址列，不用轉橫。不加也能測，照畫面把手機轉橫就好。')),
+    FULL||R.s.includes('p')?null:el('details',{class:'note',style:'margin-top:16px'},el('summary',{},'加入主畫面，可以少轉一次手機'),el('ol',{},el('li',{},'按 Safari 的分享按鈕'),el('li',{},'選「加入主畫面」，再按「加入」'),el('li',{},'從主畫面打開「網頁驗機」')),el('p',{class:'dim small'},'這一步可以不做，直接按「開始檢測」一樣測得到整個螢幕。')),
     el('div',{style:'margin-top:16px'},el('label',{class:'f'},'機型',model),el('label',{class:'f'},'容量',cap)),
     el('div',{class:'acts',style:'margin-top:16px'},left.length?btn(started?`繼續剩下的 ${left.length} 項`:`開始檢測，共 ${CHECKS.length} 項`,()=>run(left),'main'):btn('看驗機報告',report,'main')),
     el('p',{class:'dim small',style:'margin-top:12px'},'先關掉靜音、音量調到一半以上。跳出相機、麥克風、動作和定位的詢問時，請按允許。'),
@@ -2451,10 +2451,13 @@ function quiz(ui,{hint,play,label,failText,unit}){
 let ac;const audio=async()=>{ac??=new(window.AudioContext||webkitAudioContext)();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}await ac.resume();return ac};
 const reading=(name,first='等待中')=>{const v=el('span',{class:'dim nw'},first);const n=el('div',{class:'row'},name,v);n.set=(t,ok)=>{v.textContent=t;v.className='nw '+(ok?'pass':'dim')};return n};
 
-/* 從主畫面打開時沒有網址列，整個螢幕都能用 */
+/* 從主畫面打開時沒有網址列；但 iOS 26.1 起狀態列那一條仍由系統蓋住（WebKit 301994），要轉橫補測 */
 const FULL=navigator.standalone===true||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
 const angle=()=>((screen.orientation?.angle??window.orientation??0)+360)%360;
-const viewSize=()=>{const land=innerWidth>innerHeight,l=Math.max(screen.width,screen.height),t=Math.min(screen.width,screen.height);return FULL?{W:land?l:t,H:land?t:l}:{W:innerWidth,H:innerHeight}};
+const viewSize=()=>({W:innerWidth,H:innerHeight});
+const BAR=FULL?'狀態列':'網址列';
+/** 直向時有沒有一塊螢幕被系統或瀏覽器蓋住 */
+const covered=()=>Math.max(screen.width,screen.height)-Math.max(innerWidth,innerHeight)>8;
 const tint=c=>{document.body.style.background=c;document.querySelector('meta[name=theme-color]').content=c||'';document.documentElement.style.background=c};
 /** 等店員把手機轉橫。not 是上一次的角度，代表要轉到另一邊。轉不過去時回傳 false。 */
 function turn(ui,why,hold,not=null,land=true){return new Promise(done=>{
@@ -2480,14 +2483,14 @@ function paintAll(rects,hold,timer){return new Promise(done=>{
 const TESTS={
   pixel(ui){
     const cs=['#fff','#f00','#0f0','#00f','#808080','#000'];let live=null;ui.onstop(()=>{live?.remove();tint('')});
-    ui.say('依序顯示 6 種純色。看看有沒有亮點、暗點、線條、色斑或烙印，點一下換下一色。亮度請先調到最亮。'+(FULL?'':'直的看完會再請你轉橫，看原本被網址列擋住的地方。'));
+    ui.say('依序顯示 6 種純色。看看有沒有亮點、暗點、線條、色斑或烙印，點一下換下一色。亮度請先調到最亮。'+(covered()?`直的看完會再請你轉橫，看原本被${BAR}擋住的地方。`:''));
     const colors=()=>new Promise(done=>{let i=0;live=el('div',{class:'full',role:'button','aria-label':'點一下換下一色',onclick:()=>{if(++i<cs.length)return set();live.remove();live=null;tint('');done()}});const set=()=>{live.style.background=cs[i];tint(cs[i])};set();document.body.append(live)});
-    const b=btn('開始顯示',async()=>{await colors();let side='';if(!FULL){const t=await turn(ui,'看被網址列擋住的地方',n=>live=n);live=null;if(t)await colors();else side='只看了直向可視範圍'}
+    const b=btn('開始顯示',async()=>{await colors();let side='';if(covered()){const t=await turn(ui,`看被${BAR}擋住的地方`,n=>live=n);live=null;if(t)await colors();else side=`只看了直向可視範圍，${BAR}底下沒看`}
       b.textContent='再看一次';ui.say('有看到亮點、暗點、線條或色斑嗎？');ui.buttons(ui.fail('有壞點或色斑'),btn('正常',()=>ui.finish('p',side),'main'))},'main');
     ui.stage.append(b);ui.buttons(ui.fail('有壞點或色斑'));
   },
   grid(ui){
-    ui.say(FULL?'用手指把整個螢幕塗滿，邊緣和角落也要滑到。':'先直著塗滿，再轉橫塗左右兩端，最後轉到另一邊塗兩個角。這樣網址列底下的地方也測得到。');
+    ui.say(covered()?`先直著塗滿，再照畫面轉橫，塗左右兩端。這樣${BAR}底下的地方也測得到。`:'用手指把整個螢幕塗滿，邊緣和角落也要滑到。');
     let live=null,tm;ui.onstop(()=>{clearInterval(tm);live?.remove();document.querySelectorAll('.full').forEach(n=>n.remove())});
     const long=Math.max(screen.width,screen.height),short=Math.min(screen.width,screen.height);let hidden=0,total=0;
     ui.stage.append(btn('開始',async()=>{
@@ -2499,14 +2502,14 @@ const TESTS={
         if(left<0)continue;total+=rects.length;if(left){ui.finish('f',`${name} ${left} 格觸控無反應`);return'bad'}return'ok'}};
       let r=await part('直向','塗滿整個畫面',false,null,({W,H})=>{hidden=Math.max(0,long-H);return block(0,0,W,H,8,14)});
       if(r==='bad')return;if(r==='skip')return ui.finish('s','沒有測直向');
-      if(FULL)return ui.finish('p',`整個螢幕 ${total} 格有反應`);
+      if(hidden<=8)return ui.finish('p',`整個螢幕 ${total} 格有反應`);
       // 直向時被上下工具列擋住的地方，轉橫後在左右兩端
       let strip,bar,side;r=await part('上下兩端','塗左右兩端',true,null,v=>{side=angle();strip=Math.min(v.W/3,Math.max(hidden,72)+24);bar=Math.max(0,short-v.H);return[...block(0,0,strip,v.H,3,6),...block(v.W-strip,0,strip,v.H,3,6)]});
-      if(r==='bad')return;if(r==='skip')return ui.finish('p','只測直向可視範圍，網址列底下沒測');
+      if(r==='bad')return;if(r==='skip')return ui.finish('p',`只測直向可視範圍，${BAR}底下沒測`);
       // 橫向時上方工具列又擋住兩個角，轉到另一邊就露出來
       if(bar>8){r=await part('角落','塗下面兩個角',true,()=>side,v=>{const h=Math.min(v.H/2,bar+24);return[...block(0,v.H-h,strip,h,3,2),...block(v.W-strip,v.H-h,strip,h,3,2)]});
         if(r==='bad')return;if(r==='skip')return ui.finish('p','兩個角落沒測，其他都有反應')}
-      ui.finish('p',`整個螢幕 ${total} 格有反應，含網址列底下`);
+      ui.finish('p',`整個螢幕 ${total} 格有反應，含${BAR}底下`);
     },'main'));
     ui.buttons(ui.fail());
   },
