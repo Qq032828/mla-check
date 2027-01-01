@@ -2784,7 +2784,7 @@ function paper(r){
   text(`正常 ${count(r,'p')} 項，異常 ${count(r,'f')} 項，略過或不適用 ${count(r,'s')+count(r,'u')} 項，未測 ${left} 項`,M,y,{px:11,c:DIM});y+=12;
   // 三欄明細
   const cw=226,gap=18,head=(t,cx,cy)=>{text(t,cx,cy+18,{px:13,b:1});bar(cx,cy+25,cw,1.2,INK);return cy+26};
-  const col=c=>c==='p'?GOOD:c==='f'?BAD:DIM,x2=M+cw+gap,x3=x2+cw+gap,SIG=H-84-82;
+  const col=c=>c==='p'?GOOD:c==='f'?BAD:DIM,x2=M+cw+gap,x3=x2+cw+gap,SIG=H-84-126;
   // 明細和備註：先量高度，放不下就把小字說明縮短，簽名欄的位置固定不動
   const body=(y0,dl)=>{
     const row=(k,v,c,cx,cy,d)=>{text(k,cx,cy+16,{px:12.5});text(v,cx+cw,cy+16,{px:12.5,b:c===GOOD||c===BAD,c,a:'right'});let yy=cy+23;if(d&&dl)yy=para(d,cx+8,yy+8,cw-8,{px:9.5,c:DIM,max:dl,lh:13})-2;bar(cx,yy,cw,.6,LINE);return yy+.6};
@@ -2795,10 +2795,13 @@ function paper(r){
     let yy=Math.max(a,b,c);
     if(r.note){text('備註',M,yy+20,{px:10.5,c:DIM});yy=para(r.note,M,yy+40,W-2*M,{px:12.5,max:dl?3:2})-8}
     return yy};
-  let dl=2;DRAW=false;while(dl>0&&body(y+4,dl)>SIG-12)dl--;DRAW=true;y=body(y+4,dl);
-  // 成交和簽名
+  let dl=2;DRAW=false;while(dl>0&&body(y+4,dl)>SIG-8)dl--;DRAW=true;y=body(y+4,dl);  // 客人資料、成交金額、簽名：都留空白給現場手寫，網頁不存客人的個資
   text('雙方確認上面的檢測結果和成交金額後簽名',M,SIG+6,{px:10.5,c:DIM});
-  const sw=(W-2*M-2*24)/3;[['成交金額','NT$'],['客人簽名',''],['經手人','']].forEach(([k,pre],i)=>{const sx=M+i*(sw+24);text(k,sx,SIG+30,{px:12,b:1});if(pre)text(pre,sx,SIG+64,{px:15,b:1});bar(sx,SIG+70,sw,1.2,INK)});
+  const blank=(k,pre,sx,sy,w)=>{text(k,sx,sy,{px:12,b:1});if(pre)text(pre,sx,sy+32,{px:15,b:1});bar(sx,sy+38,w,1.2,INK)};
+  const w3=(W-2*M-2*24)/3,w2=(W-2*M-24)/2;
+  [['客人姓名',''],['身分證字號',''],['成交金額','NT$']].forEach(([k,pre],i)=>blank(k,pre,M+i*(w3+24),SIG+28,w3));
+  [['客人簽名',''],['經手人','']].forEach(([k,pre],i)=>blank(k,pre,M+i*(w2+24),SIG+82,w2));
+
   // 頁尾
   bar(M,H-84,W-2*M,1,LINE);para('本報告記錄檢測當下的功能狀態，不能判定零件是否為原廠。手動測試、零件紀錄、電池健康度與外觀由店員登錄。收購報價以門市當天實機檢測為準。',M,H-64,W-2*M,{px:10,c:DIM,max:2});
   cv.dataset.end=Math.round(y);return cv;
