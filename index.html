@@ -39,7 +39,7 @@ select,input,textarea{background:var(--soft);border:0;border-radius:10px;min-hei
 @media(max-width:400px){.seg{flex-basis:186px}}
 @media print{:root{color-scheme:light}@page{size:A4;margin:14mm}body{font-size:10.5pt}.no{display:none!important}#app{padding:0;max-width:none}.line{padding:3px 0;font-size:10pt}h1{font-size:20pt}.cols{columns:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.steps{margin-top:16px}.steps .in{padding-left:44px}.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;border:2px solid var(--line);color:var(--dim)}.num.now{border-color:var(--a);background:var(--a);color:var(--on)}.num.ok{border-color:var(--good);background:var(--good);color:var(--on)}.num.bad{border-color:var(--bad);background:var(--bad);color:var(--on)}.grow{flex:1}.fld{border-top:1px solid var(--line);padding:12px 0}.fld small{display:block;color:var(--dim);font-size:.88rem;font-weight:400}.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.opt button{min-height:46px;font-weight:500;font-size:.95rem;padding:4px 8px}.opt button[aria-pressed=true]{background:var(--a);color:var(--on)}.opt button.x[aria-pressed=true]{background:var(--bad)}.offer .acts{flex-wrap:wrap;margin-top:10px}.offer .acts button{background:var(--bg);min-height:44px}.offer{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}.offer h2{margin:0}.price{font-size:2.2rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}@media print{.offer{border:1px solid #999;background:none;break-inside:avoid;padding:8px 12px;margin:10px 0}.price{font-size:18pt}.line{padding:2px 0}.cols section{margin-bottom:10px}.sheet h1{margin-top:8px!important}}
+.paper{margin:20px 0 4px}.paper canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in}.wide .paper canvas{max-width:560px}.pz canvas{width:min(240vw,1588px);margin:0 auto}details.all>summary{font-weight:400;color:var(--dim);font-size:.92rem;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.steps{margin-top:16px}.steps .in{padding-left:44px}.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;border:2px solid var(--line);color:var(--dim)}.num.now{border-color:var(--a);background:var(--a);color:var(--on)}.num.ok{border-color:var(--good);background:var(--good);color:var(--on)}.num.bad{border-color:var(--bad);background:var(--bad);color:var(--on)}.grow{flex:1}.fld{border-top:1px solid var(--line);padding:12px 0}.fld small{display:block;color:var(--dim);font-size:.88rem;font-weight:400}.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.opt button{min-height:46px;font-weight:500;font-size:.95rem;padding:4px 8px}.opt button[aria-pressed=true]{background:var(--a);color:var(--on)}.opt button.x[aria-pressed=true]{background:var(--bad)}.offer .acts{flex-wrap:wrap;margin-top:10px}.offer .acts button{background:var(--bg);min-height:44px}.offer{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}.offer h2{margin:0}.price{font-size:2.2rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}@media print{@page{size:A4;margin:10mm}html,body{height:auto}#app{display:block;min-height:0}#app>*:not(.paper){display:none!important}.zoom{display:none!important}.paper{margin:0}.paper canvas{margin:0 auto;border:0;border-radius:0;width:auto;height:262mm;max-width:100%}.offer{border:1px solid #999;background:none;break-inside:avoid;padding:8px 12px;margin:10px 0}.price{font-size:18pt}.line{padding:2px 0}.cols section{margin-bottom:10px}.sheet h1{margin-top:8px!important}}
 </style></head><body><main id="app"><noscript>請開啟 JavaScript。</noscript></main>
 <script>
 //---------------------------------------------------------------------
@@ -2737,26 +2737,98 @@ function offer(r){
 function sheet(r){
   const store=STORES[r.store],line=(k,v,c,d)=>el('div',{class:'line'},el('span',{},k,d?el('small',{},d):null),el('span',{class:'nw '+(c||'')},v)),mk=(n,c,d)=>line(n,LABEL[c],c==='p'?'pass':c==='f'?'fail':'dim',d);
   const bad=[...CHECKS.filter((_,i)=>r.s[i]==='f'),...HANDS.filter((_,i)=>r.h[i]==='f')].map(x=>x[1]),left=count(r,'-');
-  return el('div',{class:'sheet'},el('div',{class:'head'},el('strong',{},SHOP+' '+store[0]),el('span',{class:'dim'},'手機功能驗機報告（網頁版）')),
+  return [el('div',{class:'sheet'},el('div',{class:'head'},el('strong',{},SHOP+' '+store[0]),el('span',{class:'dim'},'驗機報告和收購估價單')),
     el('h1',{style:'margin-top:16px'},r.model||'未選機型'),el('p',{class:'dim'},[r.cap,r.imei&&'IMEI／序號 '+r.imei,new Date(r.t).toLocaleString('zh-TW',{dateStyle:'medium',timeStyle:'short'}),r.staff&&'檢測人員 '+r.staff].filter(Boolean).join('，')),
     el('p',{class:bad.length?'fail':'',style:'margin-top:14px;font-size:1.1rem;font-weight:600'},bad.length?'異常項目：'+bad.join('、'):left===CHECKS.length+HANDS.length?'尚未開始檢測':'已測項目沒有發現異常'+(left?'，檢測尚未完成':'')),
-    offer(r),
-    el('p',{class:'dim small',style:'margin-bottom:18px'},`正常 ${count(r,'p')} 項，異常 ${count(r,'f')} 項，略過或不適用 ${count(r,'s')+count(r,'u')} 項，未測 ${left} 項`),
-    el('div',{class:'cols'},[...new Set(CHECKS.map(c=>c[2]))].map(g=>el('section',{},el('h2',{},g),CHECKS.map((c,i)=>c[2]===g&&mk(c[1],r.s[i],r.d[c[0]])))),
+    offer(r)),
+   el('div',{class:'sheet'},el('details',{class:'all',open:bad.length>0||innerWidth>=700},el('summary',{},`逐項結果：正常 ${count(r,'p')} 項，異常 ${count(r,'f')} 項，略過或不適用 ${count(r,'s')+count(r,'u')} 項，未測 ${left} 項`),
+    el('div',{class:'cols',style:'margin-top:12px'},[...new Set(CHECKS.map(c=>c[2]))].map(g=>el('section',{},el('h2',{},g),CHECKS.map((c,i)=>c[2]===g&&mk(c[1],r.s[i],r.d[c[0]])))),
       el('section',{},el('h2',{},'手動測試'),HANDS.map((h,i)=>mk(h[1],r.h[i]))),
-      el('section',{},el('h2',{},'外觀與設定'),FIELDS.map((f,i)=>{const v=OPTS[f[2]][r.f[i]];return line(f[1],v,WARN.includes(v)?'fail':'dim')}),line('電池健康度',r.bat?r.bat+'%':'未填寫','dim'))),
-    r.note?el('p',{},'備註：'+r.note):null,
-    el('p',{class:'dim small',style:'margin-top:12px'},'本報告記錄檢測當下的功能狀態，不能判定零件是否為原廠。手動測試、零件紀錄、電池健康度與外觀由店員登錄。'),el('p',{class:'dim small'},`${store[1]}，電話 ${store[2]}`));
+      el('section',{},el('h2',{},'外觀與設定'),FIELDS.map((f,i)=>{const v=OPTS[f[2]][r.f[i]];return line(f[1],v,WARN.includes(v)?'fail':'dim')}),line('電池健康度',r.bat?r.bat+'%':'未填寫','dim')))),
+    r.note?el('p',{style:'margin-top:10px'},'備註：'+r.note):null,
+    el('p',{class:'dim small',style:'margin-top:12px'},'本報告記錄檢測當下的功能狀態，不能判定零件是否為原廠。手動測試、零件紀錄、電池健康度與外觀由店員登錄。'),el('p',{class:'dim small'},`${store[1]}，電話 ${store[2]}`))];
+}
+/* ---------- 一頁 A4：上面估價單，下面驗機結果 ---------- */
+function paper(r){
+  const W=794,H=1123,S=2,M=40,cv=el('canvas',{width:W*S,height:H*S}),g=cv.getContext('2d'),FF='system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif';
+  const INK='#171c26',DIM='#566070',BAD='#b3261e',GOOD='#167a4c',LINE='#cfd4da',store=STORES[r.store],q=quote(r);
+  g.scale(S,S);g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  const font=(px,b)=>{g.font=`${b?700:400} ${px}px ${FF}`};
+  const text=(t,x,y,{px=12,b=0,c=INK,a='left'}={})=>{font(px,b);g.fillStyle=c;g.textAlign=a;g.fillText(t,x,y)};
+  const wrap=(t,w,px,b)=>{font(px,b);const out=[];let s='';for(const ch of String(t)){if(ch==='\n'||(s&&g.measureText(s+ch).width>w)){out.push(s);s=ch==='\n'?'':ch}else s+=ch}if(s)out.push(s);return out};
+  const para=(t,x,y,w,o={})=>{const px=o.px||12,lh=o.lh||Math.round(px*1.5);let ls=wrap(t,w,px,o.b);if(o.max&&ls.length>o.max){ls=ls.slice(0,o.max);ls[o.max-1]=ls[o.max-1].slice(0,-1)+'…'}ls.forEach((l,i)=>text(l,x,y+i*lh,o));return y+ls.length*lh};
+  const bar=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+  // 抬頭
+  text('iPhone 驗機報告・收購估價單',M,64,{px:25,b:1});
+  text(SHOP+' '+store[0],W-M,50,{px:14,b:1,a:'right'});text(`${store[1]}　電話 ${store[2]}`,W-M,69,{px:10.5,c:DIM,a:'right'});
+  bar(M,82,W-2*M,2,INK);
+  // 基本資料
+  let x=M;[['機型和容量',[r.model||'未選機型',r.cap].filter(Boolean).join(' '),236],['IMEI／序號',r.imei||'未填',186],['檢測時間',new Date(r.t).toLocaleString('zh-TW',{dateStyle:'medium',timeStyle:'short'}),182],['檢測人員',r.staff||'未填',110]].forEach(([k,v,w])=>{text(k,x,106,{px:10.5,c:DIM});para(v,x,126,w-12,{px:14,b:1,max:1});x+=w});
+  // 估價單
+  const by=144,bh=128;g.fillStyle='#f3f5f7';g.fillRect(M,by,W-2*M,bh);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(M,by,W-2*M,bh);
+  const lx=M+20,rx=M+306,rw=W-M-20-rx;bar(rx-22,by+16,1,bh-32,LINE);
+  text('收購報價',lx,by+30,{px:12.5,b:1,c:DIM});
+  if(q.state==='ok'){
+    text('NT$ '+q.price.toLocaleString('en-US'),lx,by+82,{px:44,b:1});text('報價日期 '+PRICE_DATE.replace(/-0?/g,'/'),lx,by+108,{px:10.5,c:DIM});
+    text('機況',rx,by+30,{px:10.5,c:DIM});let y=para(q.note.join('、'),rx,by+52,rw,{px:14.5,b:1,max:2})+2;
+    if(q.skip.length)y=para('還沒測：'+q.skip.join('、')+'。測完價格可能會變。',rx,y,rw,{px:11,c:BAD,max:2});
+    if(q.atSite)y=para('這是官網收購價，適用台灣公司貨、盒子和配件齊全。',rx,y,rw,{px:11,max:2});
+    para('實際金額以門市當天檢測為準。',rx,y,rw,{px:10.5,c:DIM,max:1});
+  }else{
+    text(q.state==='stop'?'還不能報價':q.state==='ask'?'請門市另外報價':'檢測還沒完成',lx,by+78,{px:27,b:1});
+    text(q.state==='miss'?'還差':'原因',rx,by+30,{px:10.5,c:DIM});para(q.why.join('、'),rx,by+52,rw,{px:13,b:1,max:4});
+  }
+  // 結果摘要
+  const bad=[...CHECKS.filter((_,i)=>r.s[i]==='f'),...HANDS.filter((_,i)=>r.h[i]==='f')].map(v=>v[1]),left=count(r,'-');
+  let y=para(bad.length?'異常項目：'+bad.join('、'):left===CHECKS.length+HANDS.length?'尚未開始檢測':'已測項目沒有發現異常'+(left?'，檢測尚未完成':''),M,by+bh+30,W-2*M,{px:15,b:1,c:bad.length?BAD:INK,max:2});
+  text(`正常 ${count(r,'p')} 項，異常 ${count(r,'f')} 項，略過或不適用 ${count(r,'s')+count(r,'u')} 項，未測 ${left} 項`,M,y,{px:11,c:DIM});y+=12;
+  // 三欄明細
+  const cw=226,gap=18,head=(t,cx,cy)=>{text(t,cx,cy+18,{px:13,b:1});bar(cx,cy+25,cw,1.2,INK);return cy+26};
+  const row=(k,v,c,cx,cy,d)=>{text(k,cx,cy+16,{px:12.5});text(v,cx+cw,cy+16,{px:12.5,b:c===GOOD||c===BAD,c,a:'right'});let yy=cy+23;if(d)yy=para(d,cx+8,yy+8,cw-8,{px:9.5,c:DIM,max:2,lh:13})-2;bar(cx,yy,cw,.6,LINE);return yy+.6};
+  const col=c=>c==='p'?GOOD:c==='f'?BAD:DIM;
+  let a=y+4,b=y+4,c=y+4;const x2=M+cw+gap,x3=x2+cw+gap;
+  for(const grp of[...new Set(CHECKS.map(v=>v[2]))]){a=head(grp,M,a);CHECKS.forEach((v,i)=>{if(v[2]===grp)a=row(v[1],LABEL[r.s[i]],col(r.s[i]),M,a,r.d[v[0]])});a+=8}
+  b=head('手動測試',x2,b);HANDS.forEach((v,i)=>{b=row(v[1],LABEL[r.h[i]],col(r.h[i]),x2,b)});
+  c=head('外觀與設定',x3,c);FIELDS.forEach((f,i)=>{const v=OPTS[f[2]][r.f[i]];c=row(f[1],v,WARN.includes(v)?BAD:r.f[i]?INK:DIM,x3,c)});c=row('電池健康度',r.bat?r.bat+'%':'未填寫',r.bat?INK:DIM,x3,c);
+  y=Math.max(a,b,c)+22;
+  if(r.note){text('備註',M,y,{px:10.5,c:DIM});y=para(r.note,M,y+20,W-2*M,{px:12.5,max:3})}
+  // 頁尾
+  bar(M,H-84,W-2*M,1,LINE);para('本報告記錄檢測當下的功能狀態，不能判定零件是否為原廠。手動測試、零件紀錄、電池健康度與外觀由店員登錄。收購報價以門市當天實機檢測為準。',M,H-64,W-2*M,{px:10,c:DIM,max:2});
+  cv.dataset.end=Math.round(y);return cv;
+}
+async function pdfBlob(cv){
+  const jb=await new Promise(done=>cv.toBlob(done,'image/jpeg',.92));if(!jb)throw new Error('no image');
+  const jpg=new Uint8Array(await jb.arrayBuffer()),te=new TextEncoder(),parts=[],off=[];let n=0;
+  const add=v=>{const u=typeof v==='string'?te.encode(v):v;parts.push(u);n+=u.length},obj=(i,s)=>{off[i]=n;add(`${i} 0 obj\n${s}\nendobj\n`)};
+  add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>');
+  off[4]=n;add(`4 0 obj\n<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`);add(jpg);add('\nendstream\nendobj\n');
+  const draw='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';obj(5,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);
+  const at=n;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(i=>String(off[i]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${at}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+function paperBox(r){
+  const cv=paper(r),job=pdfBlob(cv).catch(()=>null),say=el('p',{class:'dim small no',role:'status',style:'margin-top:8px'});
+  cv.setAttribute('role','img');cv.setAttribute('aria-label','一頁 A4 的收購估價單和驗機報告，點一下放大');cv.tabIndex=0;
+  const zoom=()=>{const z=el('div',{class:'zoom pz'},paper(r),btn('關閉',()=>z.remove()));document.body.append(z)};cv.onclick=zoom;cv.onkeydown=e=>{if(e.key==='Enter')zoom()};
+  const name=['驗機估價單',r.model.replace('iPhone ',''),r.cap.replace(' ',''),r.imei.slice(-4)].filter(Boolean).join(' ')+'.pdf';
+  const save=async()=>{const blob=await job;if(!blob){say.textContent='這支手機做不出 PDF，請改按列印。';return}
+    const file=new File([blob],name,{type:'application/pdf'});
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+    const u=URL.createObjectURL(blob),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);say.textContent='已存成「'+name+'」。'};
+  return el('div',{class:'paper'},el('div',{class:'no'},el('h2',{},'一頁 A4：估價單和驗機報告'),el('p',{class:'dim small',style:'margin-bottom:10px'},'點圖可以放大。存成 PDF 後可以傳給客人、存檔或列印。')),cv,
+    el('div',{class:'acts no',style:'margin-top:12px'},btn('存成 PDF',save,'main'),btn('列印',()=>print())),say);
 }
 function report(){
   if(!R.t||count(R,'-')===CHECKS.length+HANDS.length)R.t=Date.now();save();
   const box=el('div',{id:'qr'}),link=location.origin+location.pathname+'#r='+enc(R);let ok=true;
   try{const q=qrcode(0,'L');q.addData(link);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});box.firstChild.setAttribute('aria-label','驗機結果 QR Code')}catch{ok=false}
-  show(el('div',{class:'bar no'},btn('返回',home,'text'),btn('列印',()=>print(),'text')),sheet(R),
-    el('div',{class:'no',style:'margin-top:24px'},el('h2',{},'存到店裡'),el('p',{class:'dim',style:'margin-bottom:14px'},ok?'用店裡的手機掃這個 QR，會打開同一份報告，可以列印或存成 PDF。資料只在 QR 裡，不會上傳。':'內容太長，做不成 QR。請縮短備註，或直接按列印。'),ok?box:null),
-    el('div',{class:'acts no',style:'margin-top:24px'},btn('返回修改',home),btn('清除，驗下一支',clearAsk,'bad')));
+  const[top,rest]=sheet(R);
+  show(el('div',{class:'bar'},btn('返回',home,'text'),el('span',{class:'dim small'},'第 5 步')),top,paperBox(R),rest,
+    el('div',{style:'margin-top:24px'},el('h2',{},'傳到店裡的電腦'),el('p',{class:'dim',style:'margin-bottom:14px'},ok?'用店裡的電腦或手機掃這個 QR，會打開同一張估價單和報告。資料只在 QR 裡，不會上傳。':'內容太長，做不成 QR。請縮短備註，或直接存成 PDF。'),ok?box:null),
+    el('div',{class:'acts',style:'margin-top:24px'},btn('返回修改',home),btn('清除，驗下一支',clearAsk,'bad')));
 }
-function viewer(r){show(el('div',{class:'bar no'},el('span',{class:'dim small'},'從驗機手機掃進來的報告'),btn('列印或存成 PDF',()=>print(),'main')),el('div',{style:'height:16px',class:'no'}),sheet(r));document.body.classList.add('wide')}
+function viewer(r){const[top,rest]=sheet(r);show(el('div',{class:'bar'},el('span',{class:'dim small'},'從驗機手機掃進來的估價單和報告')),top,paperBox(r),rest);document.body.classList.add('wide')}
 function route(){const m=location.hash.match(/^#r=([\w-]+)$/);if(m){let r=null;try{r=clean(dec(m[1]))}catch{}if(r)return viewer(r);return show(el('div',{class:'stage'},el('h1',{},'這個報告打不開'),el('p',{class:'dim'},'QR 可能沒有掃完整，請回到驗機的手機重新掃一次。')))}home()}
 addEventListener('hashchange',route);
 if(!window.isSecureContext)show(el('div',{class:'stage'},el('h1',{},'請用 https 開啟'),el('p',{class:'dim'},'鏡頭、麥克風和感測器只能在 https 網址使用。')));else route();
