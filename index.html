@@ -2820,7 +2820,7 @@ function paper(r){
   // 五、賣方資料（手寫）
   y=H-36-FIXED;y=band('五、賣方資料（每一欄都要填，請本人確認）',y);const hw=94,dw=CW/2-hw;
   if(photo){const y0=y;[['姓名',r.name],['聯絡電話',r.phone],['身分證字號',''],['出生年月日','']].forEach(([k,v])=>{y=row(y,38,[['h',hw,k],['d',dw,v,{b:1,px:13}]])});
-    box(M+CW/2,y0,CW/2,152);const bw=CW/2-10,bh=142,k=Math.min(bw/photo.width,bh/photo.height),pw=photo.width*k,ph=photo.height*k;g.drawImage(photo,M+CW/2+5+(bw-pw)/2,y0+5+(bh-ph)/2,pw,ph);
+    box(M+CW/2,y0,CW/2,152);const bw=CW/2-10,bh=142,k=Math.min(bw/photo.width,bh/photo.height),pw=photo.width*k,ph=photo.height*k;const px=M+CW/2+5+(bw-pw)/2,py=y0+5+(bh-ph)/2;g.drawImage(photo,px,py,pw,ph);stamp(g,px,py,pw,ph,'僅供大聯盟手機維修站'+STORES[r.store][0]+'收購手機使用');
   }else{
     y=row(y,32,[['h',hw,'姓名'],['d',dw,r.name,{b:1,px:13}],['h',hw,'聯絡電話'],['d',dw,r.phone,{b:1,px:13}]]);
     y=row(y,32,[['h',hw,'身分證字號'],['d',dw,''],['h',hw,'出生年月日'],['d',dw,'']]);
@@ -2900,6 +2900,12 @@ function idCheck(v){
 }
 const nameCheck=v=>String(v||'').trim().length>=2?'':'還沒填賣方姓名。';
 const need=r=>[...(nameCheck(r.name)?['賣方姓名']:[]),...(idCheck(r.imei)?['IMEI 或序號']:[])];
+function stamp(g,x,y,w,h,t){ // 證件上的浮水印：斜的、鋪滿，畫進 A4 那張圖裡，拿不掉
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x+w/2,y+h/2);g.rotate(-Math.PI/7);g.font='700 10px system-ui,"PingFang TC","Noto Sans TC",sans-serif';g.textAlign='left';g.textBaseline='middle';
+  const tw=g.measureText(t).width+44,R2=Math.hypot(w,h)/2+tw;let n=0;
+  for(let yy=-R2+6;yy<=R2;yy+=38,n++)for(let xx=-R2-(n%2?tw/2:0);xx<=R2;xx+=tw){g.lineWidth=1.6;g.strokeStyle='rgba(255,255,255,.28)';g.strokeText(t,xx,yy);g.fillStyle='rgba(0,0,0,.34)';g.fillText(t,xx,yy)}
+  g.restore();
+}
 let IDP=null; // 證件照只放在記憶體：不存手機、不進連結和 QR，關掉頁面或清除就沒有
 function sellerBox(){
   const again=()=>{const y=scrollY;report();scrollTo(0,y)},say=el('p',{class:'fail small',role:'status'});
@@ -2907,23 +2913,23 @@ function sellerBox(){
   const warn=t=>t?el('p',{class:'fail small',style:'margin:2px 0 6px'},t):null,nb=nameCheck(R.name),ib=idCheck(R.imei);
   const pick=el('input',{type:'file',accept:'image/*',capture:'environment',hidden:true,id:'idphoto',onchange:async e=>{const f=e.target.files[0];if(!f)return;
     try{const u=URL.createObjectURL(f),img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
-      const k=Math.min(1,1400/Math.max(img.width,img.height)),c=el('canvas',{width:Math.round(img.width*k),height:Math.round(img.height*k)});c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);IDP=c;again()}
+      const k=Math.min(1,1400/Math.max(img.width,img.height)),c=el('canvas',{width:Math.round(img.width*k),height:Math.round(img.height*k)});const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=(p[i]*77+p[i+1]*150+p[i+2]*29)>>8;x.putImageData(d,0,0);IDP=c;again()}
     catch{say.textContent='這張照片讀不出來，請再拍一次。'}}});
   return el('div',{class:'seller',style:'margin-top:24px'},el('h2',{},'賣方資料'),
-    el('p',{class:'dim small',style:'margin-bottom:6px'},'姓名和序號一定要填，填好才會出現收購單和匯入庫存表。'),
+    el('p',{class:'dim small',style:'margin-bottom:6px'},'姓名、序號、證件照三樣都要有，才會出現收購單和匯入庫存表。'),
     el('label',{class:'f'},'姓名',inp('name',{maxlength:20,placeholder:'必填'})),warn(nb),
     el('label',{class:'f'},'IMEI 或序號',inp('imei',{maxlength:20,autocapitalize:'characters',placeholder:'必填'})),warn(ib),
     el('p',{class:'dim small',style:'margin:2px 0 6px'},'序號：設定 > 一般 > 關於本機，長按 IMEI 選「拷貝」，回這裡貼上。'),
     el('label',{class:'f'},'聯絡電話',inp('phone',{maxlength:15,inputmode:'tel',placeholder:'例如 0912345678'})),
     pick,el('div',{class:'acts',style:'margin-top:12px'},btn(IDP?'重拍證件照':'拍證件照',()=>pick.click(),IDP?'':'main'),IDP?btn('拿掉照片',()=>{IDP=null;again()}):null),
-    el('p',{class:'dim small',style:'margin-top:8px'},IDP?'證件照已經放進下面那張 A4。照片沒有存檔，關掉這一頁或按清除就沒有了，請先存成 PDF 或列印。':'拍了會印在 A4 的賣方資料旁邊。照片不存檔，也不會跟著連結和 QR 傳出去。'),say);
+    el('p',{class:'dim small',style:'margin-top:8px'},IDP?'證件照已經放進下面那張 A4，黑白、有浮水印。照片沒有存檔，關掉這一頁或按清除就沒有了，請先存成 PDF 或列印。':'拍一張就好：身分證、健保卡或駕照的正面。用途是收購手機時核對賣方身分，印在收購單上是黑白的，會蓋上「僅供大聯盟手機維修站收購手機使用」。照片不存檔，也不會跟著連結和 QR 傳出去。'),say);
 }
 function report(){
   const q0=quote(R),dk=q0.state+(q0.price||'');if(R.dk!==dk){R.deal='';R.dk=dk;save()}
   if(!R.t||count(R,'-')===CHECKS.length+HANDS.length)R.t=Date.now();save();
   const box=el('div',{id:'qr'}),link=location.origin+location.pathname+'#r='+enc(R);let ok=true;
   try{const q=qrcode(0,'L');q.addData(link);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});box.firstChild.setAttribute('aria-label','驗機結果 QR Code')}catch{ok=false}
-  const[top,rest]=sheet(R),lack=need(R);
+  const[top,rest]=sheet(R),lack=[...need(R),...(IDP?[]:['證件照'])];
   const send=async()=>{try{if(navigator.share){await navigator.share({title:'驗機收購單',url:link});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(link);sent.textContent='連結已複製，貼到 LINE 或備忘錄傳給電腦。'}catch{sent.textContent='這支手機傳不出去，請用電腦掃上面的 QR。'}},sent=el('p',{class:'dim small',role:'status',style:'margin-top:8px'});
   show(el('div',{class:'bar'},btn('返回',home,'text'),el('span',{class:'dim small'},'第 5 步')),top,sellerBox(),lack.length?el('div',{class:'offer gate',role:'status'},el('h2',{},'還不能成交'),el('p',{style:'margin-top:6px'},'還差：'+lack.join('、')+'。'),el('p',{class:'dim small',style:'margin-top:4px'},'填好之後，這裡才會出現 A4 收購單、傳到電腦和匯入庫存表。')):paperBox(R),rest,
     lack.length?null:el('div',{style:'margin-top:24px'},el('h2',{},'傳到店裡的電腦'),el('p',{class:'dim',style:'margin-bottom:14px'},ok?'把連結傳到電腦（AirDrop、LINE 都可以），或用另一支手機掃 QR，會打開同一張單子，也可以從那裡貼進手機庫存表。資料只在連結裡，不會上傳。':'內容太長，做不成 QR。請縮短備註，或直接存成 PDF。'),ok?el('div',{class:'acts',style:'margin-bottom:14px'},btn('把連結傳到電腦',send,'main')):null,sent,ok?box:null),
