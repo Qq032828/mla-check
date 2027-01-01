@@ -2691,7 +2691,8 @@ function quote(r){
   const note=[...broken,...small,scratch&&'螢幕有刮痕',worn&&'外觀有使用痕跡',mild&&'鏡頭有黑點',other&&'非原廠電池'].filter(Boolean);
   if(!note.length)note.push('外觀漂亮、功能正常');
   const skip=[...CHECKS.filter((_,k)=>r.s[k]==='s'),...HANDS.filter((_,k)=>r.h[k]==='s')].map(x=>x[1]);
-  const price=row[i]-(bat>=90&&!other?0:500); // 電池不是 90 以上少 500
+  // 電池不是 90 以上少 500；15 系列以下、原廠電池低於 85 再少 500
+  const price=row[i]-(bat>=90&&!other?0:500)-(bat<85&&!other&&/^iPhone 1[1-5]\b/.test(r.model)?500:0);
   return price>=500?{state:'ok',price,note:[...note,`電池 ${bat}%`],skip}:{state:'ask',why:note};
 }
 function offer(r){
