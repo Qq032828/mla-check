@@ -39,6 +39,7 @@ select,input,textarea{background:var(--soft);border:0;border-radius:10px;min-hei
 @media(max-width:400px){.seg{flex-basis:186px}}
 @media print{:root{color-scheme:light}@page{size:A4;margin:14mm}body{font-size:10.5pt}.no{display:none!important}#app{padding:0;max-width:none}.line{padding:3px 0;font-size:10pt}h1{font-size:20pt}.cols{columns:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.offer{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}.offer h2{margin:0}.price{font-size:2.2rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}@media print{.offer{border:1px solid #999;background:none;break-inside:avoid;padding:8px 12px;margin:10px 0}.price{font-size:18pt}.line{padding:2px 0}.cols section{margin-bottom:10px}.sheet h1{margin-top:8px!important}}
 </style></head><body><main id="app"><noscript>請開啟 JavaScript。</noscript></main>
 <script>
 //---------------------------------------------------------------------
@@ -2364,17 +2365,18 @@ function analyzeSpots(src,w,h){
   return{scene,spots,q,w,h}
 }
 
+const PRICE_DATE='2027-01-01',PRICE={"iPhone 18 Pro Max":{"256":[37500,37000,35500,35000,31600,31100,11500,15400],"512":[42500,42000,42000,41500,37500,37000,13500,18000],"1T":[49500,49000,49000,49000,45100,44600,16000,21400],"2T":[59500,59000,59000,59000,54100,53600,19000,25400]},"iPhone 18 Pro":{"256":[31500,31000,29000,28500,25800,25300,9600,12800],"512":[35500,35000,33500,33000,29800,29300,10900,14600],"1T":[45500,45000,45000,45000,40600,40100,14500,19400],"2T":[53500,53000,53000,53000,48700,48200,17200,23000]},"iPhone 17 Pro Max":{"256":[27000,26500,26500,26000,23500,23000,8800,11800],"512":[30000,29500,29500,29500,26700,26200,9900,13200],"1T":[33000,32500,32500,32500,31600,31100,11500,15400],"2T":[37000,36500,36500,36500,35700,35200,12900,17200]},"iPhone 17 Pro":{"256":[23000,22500,22500,22500,20800,20300,7900,10600],"512":[26000,25500,25500,25500,23100,22600,8700,11600],"1T":[28000,27500,27500,27500,26200,25700,9700,13000]},"iPhone Air":{"256":[15000,14500,14500,14500,13200,12700,5200,7000],"512":[16000,15500,15500,15500,14600,14100,5700,7600],"1T":[18000,17500,17000,16500,15000,14500,6000,8000]},"iPhone 17":{"256":[18000,17500,17500,17000,15400,14900,6100,8200],"512":[22000,21500,21000,20500,18600,18100,7200,9600]},"iPhone 17e":{"256":[12500,12000,12000,12000,11000,10500,4500,6000],"512":[15500,15000,15000,14500,13200,12700,5200,7000]},"iPhone 16 Pro Max":{"256":[20000,19500,18500,18000,16300,15800,6400,8600],"512":[22000,21500,20500,20000,18100,17600,7000,9400],"1T":[24000,23500,21500,21000,19000,18500,7300,9800]},"iPhone 16 Pro":{"128":[15000,14500,14000,13500,12300,11800,4900,6600],"256":[17000,16500,15000,14500,13200,12700,5200,7000],"512":[18500,18000,16500,16000,14600,14100,5700,7600],"1T":[21000,20500,18500,18000,16300,15800,6400,8600]},"iPhone 16 Plus":{"128":[14000,13500,13000,12500,11400,10900,4600,6200],"256":[16000,15500,14500,14000,12800,12300,5100,6800],"512":[17000,16500,15500,15000,13700,13200,5400,7200]},"iPhone 16":{"128":[11000,10500,10500,10500,10500,10000,4300,5800],"256":[13000,12500,12500,12000,11000,10500,4500,6000],"512":[15000,14500,14000,13500,12300,11800,4900,6600]},"iPhone 16e":{"128":[8000,7500,7500,7000,6500,6000,3000,4000],"256":[9000,8500,8500,8000,7400,6900,3300,4400],"512":[10000,9500,9500,9500,8700,8200,3700,5000]},"iPhone 15 Pro Max":{"256":[15000,14500,14500,14500,13700,13200,5400,7200],"512":[16000,15500,15500,15000,13700,13200,5400,7200],"1T":[17000,16500,16500,16000,14600,14100,5700,7600]},"iPhone 15 Pro":{"128":[12000,11500,10000,9500,8700,8200,3700,5000],"256":[13000,12500,11500,11000,10100,9600,4200,5600],"512":[14000,13500,12000,11500,10500,10000,4300,5800],"1T":[15000,14500,13500,13000,11900,11400,4800,6400]},"iPhone 15 Plus":{"128":[10000,9500,9000,8500,7800,7300,3400,4600],"256":[11000,10500,10500,10000,9200,8700,3900,5200],"512":[12000,11500,11500,11000,10100,9600,4200,5600]},"iPhone 15":{"128":[9000,8500,8000,7500,6900,6400,3100,4200],"256":[10000,9500,9500,9000,8300,7800,3600,4800],"512":[11000,10500,10000,9500,8700,8200,3700,5000]},"iPhone 14 Pro Max":{"128":[9000,8500,8500,8500,8300,7800,3600,4800],"256":[10000,9500,9500,9500,9500,9100,4000,5400],"512":[11000,10500,10500,10500,10100,9600,4200,5600],"1T":[12000,11500,11500,11500,11400,10900,4600,6200]},"iPhone 14 Pro":{"128":[7000,6500,6500,6500,6100,5600,2700,3600],"256":[8000,7500,7500,7000,6500,6000,2800,3800],"512":[9000,8500,8000,7500,6900,6400,3100,4200],"1T":[9500,9000,9000,8500,7800,7300,3400,4600]},"iPhone 14 Plus":{"128":[6000,5500,5000,4500,4300,3800,2100,2800],"256":[7000,6500,5500,5000,4700,4200,2200,3000],"512":[8000,7500,6500,6000,5600,5100,2500,3400]},"iPhone 14":{"128":[5000,4500,4000,3500,3400,2900,1800,2400],"256":[6000,5500,5000,4500,4300,3800,2100,2800],"512":[7000,6500,5500,5000,4700,4200,2200,3000]},"iPhone 13 Pro Max":{"128":[5000,5000,5000,4500,4300,3800,2100,2800],"256":[5500,5500,5500,5000,4700,4200,2200,3000]},"iPhone 13 Pro":{"128":[4500,4500,4500,4000,3800,3300,1900,2600],"256":[5000,5000,5000,4500,4300,3800,2100,2800]},"iPhone 13":{"128":[4000,3500,3500,3500,3400,2900,1600,2200],"256":[5000,4500,4500,4000,3800,3300,1900,2600],"512":[5500,5000,5000,4500,4300,3800,2100,2800]},"iPhone 12 Pro Max":{"128":[5000,4500,4500,4500,4300,3800,2100,2800],"256":[5500,5000,5000,5000,4700,4200,2200,3000],"512":[6000,5500,5500,5000,4700,4200,2200,3000]},"iPhone 12 Pro":{"128":[3500,3000,3000,2500,2500,2000,1300,1800],"256":[4000,3500,3500,3000,3000,2500,1500,2000],"512":[4500,4000,4000,3500,3400,2900,1600,2200]},"iPhone 12":{"64":[2500,2000,2000,1500,1600,1100,1000,1400],"128":[3000,2500,2500,2000,2100,1600,1200,1600],"256":[3500,3000,2500,2000,2100,1600,1200,1600]},"iPhone 11":{"64":[1000,500,500,500,500,200,700,1000],"128":[1300,800,800,800,800,700,900,1200],"256":[1500,1000,1000,1000,1000,1000,1000,1400]}};
 const SHOP='大聯盟手機維修站';
 const STORES=[['屏東店','屏東市民族路 205-1 號','08-732-6538'],['鳳山店','鳳山區維新路 111 號','07-790-2086'],['美術館店','鼓山區中華一路 314 之 1 號','07-552-2920']];
 // 順序不能改：結果 QR 用位置記錄狀態，只能往後加。
 const CHECKS=[['pixel','壞點與色斑','螢幕'],['grid','全畫面觸控','螢幕'],['multi','多點觸控','螢幕'],['speaker','喇叭','聲音'],['mic','麥克風','聲音'],['rear','後鏡頭','相機'],['front','前鏡頭','相機'],['flash','閃光燈','相機'],['motion','陀螺儀與加速度計','感測器'],['compass','電子羅盤','感測器'],['gps','GPS 定位','感測器'],['net','網路連線','連線']];
 const HANDS=[['receiver','聽筒','撥一通電話，貼著耳朵聽'],['volume','音量鍵','加、減各按一下'],['side','側邊鍵','按一下會鎖定螢幕'],['action','靜音開關或動作按鈕','切換或長按'],['vibrate','震動','在設定裡切換「觸覺回饋」試試'],['prox','距離感測器','通話時遮住聽筒，螢幕要變黑'],['bio','Face ID／Touch ID','在設定裡能完成登錄'],['charge','有線充電','插上後出現充電圖示，接頭不鬆'],['qi','無線充電','放上充電座有反應'],['bt','藍牙','能搜尋到耳機'],['cell','行動網路','插 SIM 卡後有訊號']];
-const FIELDS=[['glass','螢幕玻璃',0],['frame','機身邊框',0],['back','背蓋',0],['lensg','鏡頭玻璃',0],['water','進水標示',1],['parts','零件與維修紀錄',2],['lock','啟用鎖',3]];
-const OPTS=[['未檢查','良好','輕微使用痕跡','明顯刮傷或碰撞','破裂或變形'],['未檢查','未變色','已變紅'],['未查看','沒有更換紀錄','有原廠更換紀錄','有未知零件'],['未確認','已關閉','尚未關閉']];
+const FIELDS=[['glass','螢幕玻璃',0],['frame','機身邊框',0],['back','背蓋',0],['lensg','鏡頭玻璃',0],['water','進水標示',1],['parts','零件與維修紀錄',2],['lock','啟用鎖',3],['batt','電池種類',4]];
+const OPTS=[['未檢查','良好','輕微使用痕跡','明顯刮傷或碰撞','破裂或變形'],['未檢查','未變色','已變紅'],['未查看','沒有更換紀錄','有原廠更換紀錄','有未知零件'],['未確認','已關閉','尚未關閉'],['未確認','原廠電池','非原廠電池']];
 const WARN=['明顯刮傷或碰撞','破裂或變形','已變紅','有未知零件','尚未關閉'];
 const ISSUES=['黑點或髒污','模糊','霧氣或水氣','不能對焦','抖動或異音','偏色或條紋','鏡頭玻璃破裂'];
 const LABEL={'-':'未測',p:'正常',f:'異常',s:'略過',u:'不適用'};
-const MODELS={'375x667':['iPhone 8','iPhone SE（第 2 代）','iPhone SE（第 3 代）'],'414x736':['iPhone 8 Plus'],'375x812':['iPhone X','iPhone XS','iPhone 11 Pro','iPhone 12 mini','iPhone 13 mini'],'414x896':['iPhone XR','iPhone 11','iPhone XS Max','iPhone 11 Pro Max'],'390x844':['iPhone 12','iPhone 12 Pro','iPhone 13','iPhone 13 Pro','iPhone 14','iPhone 16e'],'428x926':['iPhone 12 Pro Max','iPhone 13 Pro Max','iPhone 14 Plus'],'393x852':['iPhone 14 Pro','iPhone 15','iPhone 15 Pro','iPhone 16'],'430x932':['iPhone 14 Pro Max','iPhone 15 Plus','iPhone 15 Pro Max','iPhone 16 Plus'],'402x874':['iPhone 16 Pro','iPhone 17','iPhone 17 Pro'],'420x912':['iPhone Air'],'440x956':['iPhone 16 Pro Max','iPhone 17 Pro Max']};
+const MODELS={'375x667':['iPhone 8','iPhone SE（第 2 代）','iPhone SE（第 3 代）'],'414x736':['iPhone 8 Plus'],'375x812':['iPhone X','iPhone XS','iPhone 11 Pro','iPhone 12 mini','iPhone 13 mini'],'414x896':['iPhone XR','iPhone 11','iPhone XS Max','iPhone 11 Pro Max'],'390x844':['iPhone 12','iPhone 12 Pro','iPhone 13','iPhone 13 Pro','iPhone 14','iPhone 16e','iPhone 17e'],'428x926':['iPhone 12 Pro Max','iPhone 13 Pro Max','iPhone 14 Plus'],'393x852':['iPhone 14 Pro','iPhone 15','iPhone 15 Pro','iPhone 16'],'430x932':['iPhone 14 Pro Max','iPhone 15 Plus','iPhone 15 Pro Max','iPhone 16 Plus'],'402x874':['iPhone 16 Pro','iPhone 17','iPhone 17 Pro','iPhone 18 Pro'],'420x912':['iPhone Air'],'440x956':['iPhone 16 Pro Max','iPhone 17 Pro Max','iPhone 18 Pro Max']};
 
 const app=document.getElementById('app');
 const el=(t,a={},...k)=>{const n=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x.startsWith('on'))n[x]=v;else if(x==='class')n.className=v;else if(x in n&&typeof v==='boolean')n[x]=v;else if(v!=null)n.setAttribute(x,v)}n.append(...k.flat(9).filter(c=>c!=null&&c!==false));return n};
@@ -2420,7 +2422,7 @@ function home(){
     el('h2',{},'店員檢查'),
     el('button',{class:'row',onclick:hands},'手動測試',el('span',{class:'dim nw'},`${hdone}／${HANDS.length}`)),
     el('button',{class:'row',onclick:looks},'外觀與設定',el('span',{class:'dim nw'},`${fdone}／${FIELDS.length+1}`)),
-    el('button',{class:'row',onclick:report},'驗機報告',el('span',{class:'dim nw'},'查看')),
+    el('button',{class:'row',onclick:report},'驗機報告和收購報價',el('span',{class:'dim nw'},'查看')),
     [...new Set(CHECKS.map(c=>c[2]))].map(g=>[el('h2',{},g),CHECKS.map((c,i)=>c[2]===g&&el('button',{class:'row',onclick:()=>run([i])},el('span',{},c[1],R.d[c[0]]?el('small',{},R.d[c[0]]):null),mark(R.s[i])))]),
     el('div',{style:'margin-top:24px'},btn('清除，驗下一支',()=>sure('清除這支手機的結果？','清除後不能復原。要留底請先打開報告，讓店裡的電腦掃 QR。','清除',()=>{const{store,staff}=R;R={...fresh(),store,staff};save();home()}),'text')));
 }
@@ -2650,7 +2652,54 @@ function looks(){
     f('電池健康度 %',inp('bat',{inputmode:'numeric',placeholder:'例如 86'})),f('IMEI 或序號',inp('imei',{maxlength:20,autocapitalize:'characters',autocomplete:'off',placeholder:'選填'})),
     f('門市',(()=>{const s=el('select',{id:'store',onchange:e=>{R.store=+e.target.value;save()}},STORES.map((o,k)=>el('option',{value:k},o[0])));s.value=R.store;return s})()),f('檢測人員',inp('staff',{maxlength:20,placeholder:'選填'})),
     el('label',{for:'note',style:'display:block;border-top:1px solid var(--line);padding:12px 0 6px'},'備註'),inp('note',{maxlength:80,placeholder:'選填，80 字內'}),
-    el('div',{class:'acts',style:'margin-top:20px'},btn('看驗機報告',report,'main')));
+    el('div',{class:'acts',style:'margin-top:20px'},btn('看報告和收購報價',report,'main')));
+}
+
+/* ---------- 收購報價（只放給客人看的報價） ---------- */
+// 欄位：漂亮電池 90 以上、漂亮低於 90、有細刮、黑點或副廠電池、螢幕刮痕、螢幕刮痕加黑點或副廠電池、一處破損、一項小故障
+const QUOTE_DAYS=14;
+function quote(r){
+  const S=id=>r.s[CHECKS.findIndex(c=>c[0]===id)],H=id=>r.h[HANDS.findIndex(h=>h[0]===id)],F=id=>r.f[FIELDS.findIndex(f=>f[0]===id)]||0;
+  const miss=[],ask=[],table=PRICE[r.model],row=table?.[r.cap.replace(' GB','').replace(' TB','T')],bat=r.bat===''?NaN:+r.bat;
+  if(!r.model)miss.push('機型');if(!r.cap)miss.push('容量');
+  const left=[...CHECKS.filter((_,i)=>r.s[i]==='-'),...HANDS.filter((_,i)=>r.h[i]==='-')].map(x=>x[1]);
+  if(left.length)miss.push(left.length>4?`${left.length} 項功能測試`:left.join('、'));
+  for(const[id,t]of[['glass','螢幕玻璃'],['frame','機身邊框'],['back','背蓋'],['lensg','鏡頭玻璃'],['water','進水標示'],['parts','零件紀錄'],['lock','啟用鎖'],['batt','電池種類']])if(!F(id))miss.push(t);
+  if(!(bat>0))miss.push('電池健康度');
+  if(F('lock')===2)return{state:'stop',why:['啟用鎖還沒關閉，請先登出 Apple ID']};
+  if(miss.length)return{state:'miss',why:miss};
+  if(!row)return{state:'ask',why:['這個機型或容量沒有公開報價']};
+  const days=Math.floor((Date.now()-new Date(PRICE_DATE+'T00:00:00+08:00'))/864e5);
+  if(days>QUOTE_DAYS)return{state:'ask',why:['報價需要更新']};
+  // 鏡頭只有黑點算小狀況，其他異常算鏡頭壞掉
+  const dot=id=>{const d=r.d[id]||'';return S(id)==='f'&&d.includes(ISSUES[0])&&!ISSUES.slice(1).some(x=>d.includes(x))};
+  const broken=[];
+  if(['pixel','grid','multi'].some(id=>S(id)==='f')||F('glass')===4)broken.push('螢幕破裂或顯示、觸控異常');
+  if(F('frame')===4||F('back')===4)broken.push('機身破裂或變形');
+  if(['rear','front'].some(id=>S(id)==='f'&&!dot(id))||F('lensg')===4)broken.push('鏡頭異常');
+  const small=[];if(S('speaker')==='f')small.push('喇叭異常');if(H('charge')==='f')small.push('充電異常');
+  const known=new Set(['pixel','grid','multi','rear','front','speaker']);
+  CHECKS.forEach((c,i)=>{if(r.s[i]==='f'&&!known.has(c[0]))ask.push(c[1]+'異常')});
+  HANDS.forEach((h,i)=>{if(r.h[i]==='f'&&h[0]!=='charge')ask.push(h[1]+'異常')});
+  if(F('water')===2)ask.push('進水標示變紅');
+  if(F('frame')===3||F('back')===3)ask.push('機身有明顯碰撞');if(F('lensg')===3)ask.push('鏡頭玻璃有明顯刮傷');
+  if(F('parts')===3&&F('batt')!==2)ask.push('有無法辨識的零件');
+  if(broken.length+small.length>1)ask.push(...broken,...small);
+  if(ask.length)return{state:'ask',why:[...new Set(ask)]};
+  const mild=dot('rear')||dot('front'),other=F('batt')===2,minor=mild||other,worn=F('frame')===2||F('back')===2||F('lensg')===2,scratch=F('glass')===2||F('glass')===3;
+  const i=broken.length?6:small.length?7:scratch?(minor?5:4):minor?3:worn?2:bat>=90?0:1;
+  const note=[...broken,...small,scratch&&'螢幕有刮痕',worn&&'外觀有使用痕跡',mild&&'鏡頭有黑點',other&&'非原廠電池'].filter(Boolean);
+  if(!note.length)note.push('外觀漂亮、功能正常');
+  const skip=[...CHECKS.filter((_,k)=>r.s[k]==='s'),...HANDS.filter((_,k)=>r.h[k]==='s')].map(x=>x[1]);
+  return row[i]>=500?{state:'ok',price:row[i],note:[...note,`電池 ${bat}%`],skip}:{state:'ask',why:note};
+}
+function offer(r){
+  const q=quote(r),box=(t,...k)=>el('section',{class:'offer'},el('h2',{},t),k);
+  if(q.state==='ok')return box('收購報價',el('p',{class:'price'},'NT$ '+q.price.toLocaleString('en-US')),el('p',{},q.note.join('、')),
+    q.skip.length?el('p',{class:'fail small'},'還沒測：'+q.skip.join('、')+'。測完價格可能會變。'):null,
+    el('p',{class:'dim small'},`報價日期 ${PRICE_DATE.replace(/-0?/g,'/')}，實際金額以門市當天檢測為準。`));
+  if(q.state==='miss')return el('div',{class:'no'},box('收購報價',el('p',{},'還差：'+q.why.join('、')),el('p',{class:'dim small'},'補齊後就會出現報價。')));
+  return box(q.state==='stop'?'還不能報價':'請門市另外報價',el('p',{},q.why.join('、')));
 }
 
 /* ---------- 報告 ---------- */
@@ -2660,6 +2709,7 @@ function sheet(r){
   return el('div',{class:'sheet'},el('div',{class:'head'},el('strong',{},SHOP+' '+store[0]),el('span',{class:'dim'},'手機功能驗機報告（網頁版）')),
     el('h1',{style:'margin-top:16px'},r.model||'未選機型'),el('p',{class:'dim'},[r.cap,r.imei&&'IMEI／序號 '+r.imei,new Date(r.t).toLocaleString('zh-TW',{dateStyle:'medium',timeStyle:'short'}),r.staff&&'檢測人員 '+r.staff].filter(Boolean).join('，')),
     el('p',{class:bad.length?'fail':'',style:'margin-top:14px;font-size:1.1rem;font-weight:600'},bad.length?'異常項目：'+bad.join('、'):left===CHECKS.length+HANDS.length?'尚未開始檢測':'已測項目沒有發現異常'+(left?'，檢測尚未完成':'')),
+    offer(r),
     el('p',{class:'dim small',style:'margin-bottom:18px'},`正常 ${count(r,'p')} 項，異常 ${count(r,'f')} 項，略過或不適用 ${count(r,'s')+count(r,'u')} 項，未測 ${left} 項`),
     el('div',{class:'cols'},[...new Set(CHECKS.map(c=>c[2]))].map(g=>el('section',{},el('h2',{},g),CHECKS.map((c,i)=>c[2]===g&&mk(c[1],r.s[i],r.d[c[0]])))),
       el('section',{},el('h2',{},'手動測試'),HANDS.map((h,i)=>mk(h[1],r.h[i]))),
