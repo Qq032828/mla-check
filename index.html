@@ -2806,8 +2806,8 @@ function paper(r){
   if(wl+nl){const h=(wl+nl)*14+10;box(M,y,CW,h);let yy=y+15;if(wl)yy=para('異常說明：'+why,M+8,yy,CW-16,{px:10.5,max:wl,lh:14,c:BAD});if(nl)para('備註：'+r.note,M+8,yy,CW-16,{px:10.5,max:nl,lh:14});y+=h}
   cv.dataset.end=Math.round(y);
   // 五、賣方資料（手寫）
-  y=H-36-FIXED;y=band('五、賣方資料（請本人填寫）',y);const hw=94,dw=CW/2-hw;
-  y=row(y,32,[['h',hw,'姓名'],['d',dw,''],['h',hw,'電話'],['d',dw,'']]);
+  y=H-36-FIXED;y=band('五、賣方資料（請本人填寫，每一欄都要填）',y);const hw=94,dw=CW/2-hw;
+  y=row(y,32,[['h',hw,'姓名'],['d',dw,''],['h',hw,'聯絡電話'],['d',dw,'']]);
   y=row(y,32,[['h',hw,'身分證字號'],['d',dw,''],['h',hw,'出生年月日'],['d',dw,'']]);
   y=row(y,32,[['h',hw,'住址'],['d',CW-hw,'']]);
   // 六、讓渡內容
