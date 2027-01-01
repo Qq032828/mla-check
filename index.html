@@ -39,7 +39,7 @@ select,input,textarea{background:var(--soft);border:0;border-radius:10px;min-hei
 @media(max-width:400px){.seg{flex-basis:186px}}
 @media print{:root{color-scheme:light}@page{size:A4;margin:14mm}body{font-size:10.5pt}.no{display:none!important}#app{padding:0;max-width:none}.line{padding:3px 0;font-size:10pt}h1{font-size:20pt}.cols{columns:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.offer{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}.offer h2{margin:0}.price{font-size:2.2rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}@media print{.offer{border:1px solid #999;background:none;break-inside:avoid;padding:8px 12px;margin:10px 0}.price{font-size:18pt}.line{padding:2px 0}.cols section{margin-bottom:10px}.sheet h1{margin-top:8px!important}}
+.steps{margin-top:16px}.steps .in{padding-left:44px}.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;border:2px solid var(--line);color:var(--dim)}.num.now{border-color:var(--a);background:var(--a);color:var(--on)}.num.ok{border-color:var(--good);background:var(--good);color:var(--on)}.num.bad{border-color:var(--bad);background:var(--bad);color:var(--on)}.grow{flex:1}.fld{border-top:1px solid var(--line);padding:12px 0}.fld small{display:block;color:var(--dim);font-size:.88rem;font-weight:400}.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.opt button{min-height:46px;font-weight:500;font-size:.95rem;padding:4px 8px}.opt button[aria-pressed=true]{background:var(--a);color:var(--on)}.opt button.x[aria-pressed=true]{background:var(--bad)}.offer .acts{flex-wrap:wrap;margin-top:10px}.offer .acts button{background:var(--bg);min-height:44px}.offer{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}.offer h2{margin:0}.price{font-size:2.2rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}@media print{.offer{border:1px solid #999;background:none;break-inside:avoid;padding:8px 12px;margin:10px 0}.price{font-size:18pt}.line{padding:2px 0}.cols section{margin-bottom:10px}.sheet h1{margin-top:8px!important}}
 </style></head><body><main id="app"><noscript>請開啟 JavaScript。</noscript></main>
 <script>
 //---------------------------------------------------------------------
@@ -2407,24 +2407,36 @@ function clean(o){
 let stopNow=null;
 function show(...k){stopNow?.();stopNow=null;document.body.classList.remove('wide');app.replaceChildren(...k.flat(9).filter(Boolean));scrollTo(0,0)}
 const mark=c=>el('span',{class:'nw '+(c==='p'?'pass':c==='f'?'fail':'dim')},LABEL[c]);
+/* ---------- 首頁：櫃檯照 1 到 5 做 ---------- */
+function stepList(){
+  const c=(s,x)=>[...s].filter(v=>v===x).length;
+  return [{t:'選機型和容量',n:(R.model?1:0)+(R.cap?1:0),of:2,bad:0},
+    {t:'自動檢測',d:'手機自己測螢幕、聲音、相機、感測器',n:CHECKS.length-c(R.s,'-'),of:CHECKS.length,bad:c(R.s,'f'),w:'異常'},
+    {t:'手動測試',d:'店員動手試按鍵、充電、Face ID',n:HANDS.length-c(R.h,'-'),of:HANDS.length,bad:c(R.h,'f'),w:'異常'},
+    {t:'外觀和電池',d:'店員看外觀，進設定查零件和電池',n:R.f.filter(Boolean).length+(R.bat?1:0),of:FIELDS.length+1,bad:R.f.filter((v,i)=>WARN.includes(OPTS[FIELDS[i][2]][v])).length,w:'注意'}];
+}
+const clearAsk=()=>sure('清除這支手機的結果？','清除後不能復原。要留底請先打開報告，讓店裡的電腦掃 QR。','清除',()=>{const{store,staff}=R;R={...fresh(),store,staff};save();home()});
 function home(){
-  const left=CHECKS.map((_,i)=>i).filter(i=>R.s[i]==='-'),started=left.length<CHECKS.length;
+  const left=CHECKS.map((_,i)=>i).filter(i=>R.s[i]==='-'),S=stepList(),cur=S.findIndex(s=>s.n<s.of);
   const size=[screen.width,screen.height].sort((a,b)=>a-b).join('x'),guess=MODELS[size]||[],all=[...new Set(Object.values(MODELS).flat())].filter(m=>!guess.includes(m));
   const opt=m=>el('option',{value:m},m);
-  const model=el('select',{id:'model',onchange:e=>{R.model=e.target.value;save()}},el('option',{value:''},'請選機型'),guess.length?el('optgroup',{label:'依螢幕大小推測'},guess.map(opt)):null,el('optgroup',{label:guess.length?'其他機型':'全部機型'},all.map(opt)),opt('其他機型'));model.value=R.model;
-  const cap=el('select',{id:'cap',onchange:e=>{R.cap=e.target.value;save()}},el('option',{value:''},'請選容量'),['64 GB','128 GB','256 GB','512 GB','1 TB','2 TB'].map(opt));cap.value=R.cap;
-  const fdone=R.f.filter(Boolean).length+(R.bat?1:0),hdone=[...R.h].filter(c=>c!=='-').length;
+  const model=el('select',{id:'model',onchange:e=>{R.model=e.target.value;save();home()}},el('option',{value:''},'請選機型'),guess.length?el('optgroup',{label:'依螢幕大小推測'},guess.map(opt)):null,el('optgroup',{label:guess.length?'其他機型':'全部機型'},all.map(opt)),opt('其他機型'));model.value=R.model;
+  const cap=el('select',{id:'cap',onchange:e=>{R.cap=e.target.value;save();home()}},el('option',{value:''},'請選容量'),['64 GB','128 GB','256 GB','512 GB','1 TB','2 TB'].map(opt));cap.value=R.cap;
+  const num=(s,i)=>el('span',{class:'num'+(s.bad?' bad':s.n>=s.of?' ok':i===cur?' now':''),'aria-hidden':'true'},s.bad?'!':s.n>=s.of?'✓':String(i+1));
+  const state=s=>s.bad?el('span',{class:'fail nw'},`${s.w} ${s.bad} 項`+(s.n<s.of?`，剩 ${s.of-s.n}`:'')):s.n>=s.of?el('span',{class:'pass nw'},'完成'):el('span',{class:'dim nw'},`${s.n}／${s.of}`);
+  const go=[null,()=>left.length?run(left):document.getElementById('list').scrollIntoView(),hands,looks];
+  const next=cur<0?['看報告和收購報價',report]:S[1].n<S[1].of?[left.length<CHECKS.length?`繼續自動檢測，剩 ${left.length} 項`:`開始自動檢測，共 ${CHECKS.length} 項`,()=>run(left)]:S[2].n<S[2].of?['下一步：手動測試',hands]:S[3].n<S[3].of?['下一步：外觀和電池',looks]:['先選上面的機型和容量',()=>(R.model?cap:model).focus()];
   show(el('p',{class:'dim'},SHOP),el('h1',{},'iPhone 驗機'),
-    FULL||R.s.includes('p')?null:el('details',{class:'note',style:'margin-top:16px'},el('summary',{},'加入主畫面，可以少轉一次手機'),el('ol',{},el('li',{},'按 Safari 的分享按鈕'),el('li',{},'選「加入主畫面」，再按「加入」'),el('li',{},'從主畫面打開「網頁驗機」')),el('p',{class:'dim small'},'這一步可以不做，直接按「開始檢測」一樣測得到整個螢幕。')),
-    el('div',{style:'margin-top:16px'},el('label',{class:'f'},'機型',model),el('label',{class:'f'},'容量',cap)),
-    el('div',{class:'acts',style:'margin-top:16px'},left.length?btn(started?`繼續剩下的 ${left.length} 項`:`開始檢測，共 ${CHECKS.length} 項`,()=>run(left),'main'):btn('看驗機報告',report,'main')),
-    el('p',{class:'dim small',style:'margin-top:12px'},'先關掉靜音、音量調到一半以上。跳出相機、麥克風、動作和定位的詢問時，請按允許。'),
-    el('h2',{},'店員檢查'),
-    el('button',{class:'row',onclick:hands},'手動測試',el('span',{class:'dim nw'},`${hdone}／${HANDS.length}`)),
-    el('button',{class:'row',onclick:looks},'外觀與設定',el('span',{class:'dim nw'},`${fdone}／${FIELDS.length+1}`)),
-    el('button',{class:'row',onclick:report},'驗機報告和收購報價',el('span',{class:'dim nw'},'查看')),
-    [...new Set(CHECKS.map(c=>c[2]))].map(g=>[el('h2',{},g),CHECKS.map((c,i)=>c[2]===g&&el('button',{class:'row',onclick:()=>run([i])},el('span',{},c[1],R.d[c[0]]?el('small',{},R.d[c[0]]):null),mark(R.s[i])))]),
-    el('div',{style:'margin-top:24px'},btn('清除，驗下一支',()=>sure('清除這支手機的結果？','清除後不能復原。要留底請先打開報告，讓店裡的電腦掃 QR。','清除',()=>{const{store,staff}=R;R={...fresh(),store,staff};save();home()}),'text')));
+    FULL||R.s.includes('p')?null:el('details',{class:'note',style:'margin-top:16px'},el('summary',{},'加入主畫面，可以少轉一次手機'),el('ol',{},el('li',{},'按 Safari 的分享按鈕'),el('li',{},'選「加入主畫面」，再按「加入」'),el('li',{},'從主畫面打開「網頁驗機」')),el('p',{class:'dim small'},'這一步可以不做，直接按「開始自動檢測」一樣測得到整個螢幕。')),
+    el('div',{class:'steps'},
+      el('div',{class:'row'},num(S[0],0),el('span',{class:'grow'},S[0].t),state(S[0])),el('div',{class:'in'},el('label',{class:'f'},'機型',model),el('label',{class:'f'},'容量',cap)),
+      [1,2,3].map(i=>el('button',{class:'row',onclick:go[i]},num(S[i],i),el('span',{class:'grow'},S[i].t,el('small',{},S[i].d)),state(S[i]))),
+      el('button',{class:'row',onclick:report},el('span',{class:'num'+(cur<0?' now':''),'aria-hidden':'true'},'5'),el('span',{class:'grow'},'報告和收購報價',el('small',{},'前面 4 步做完，價錢就會出來')),el('span',{class:'dim nw'},'查看'))),
+    el('div',{class:'acts',style:'margin-top:16px'},btn(next[0],next[1],'main')),
+    el('p',{class:'dim small',style:'margin-top:12px'},'自動檢測前先關掉靜音、音量調到一半以上。跳出相機、麥克風、動作和定位的詢問時，請按允許。'),
+    el('details',{id:'list',open:left.length<CHECKS.length,style:'margin-top:20px'},el('summary',{},'自動檢測的每一項，點了可以重測'),
+      [...new Set(CHECKS.map(c=>c[2]))].map(g=>[el('h2',{},g),CHECKS.map((c,i)=>c[2]===g&&el('button',{class:'row',onclick:()=>run([i])},el('span',{},c[1],R.d[c[0]]?el('small',{},R.d[c[0]]):null),mark(R.s[i])))])),
+    el('div',{style:'margin-top:24px'},btn('清除，驗下一支',clearAsk,'text')));
 }
 function sure(title,text,yes,fn){show(el('div',{class:'stage'},el('h1',{},title),el('p',{class:'dim'},text),el('div',{class:'acts'},btn('返回',home),btn(yes,fn,'bad'))))}
 
@@ -2639,20 +2651,32 @@ function pickLenses(all,rear){
 
 /* ---------- 店員檢查 ---------- */
 function hands(){
-  const top=el('div',{class:'bar'},btn('返回',home,'text'));
-  show(top,el('h1',{},'手動測試'),el('p',{class:'dim',style:'margin:8px 0 16px'},'這些功能網頁讀不到，請實際操作後點選結果。'),
-    HANDS.map((h,i)=>{const seg=el('div',{class:'seg',role:'group','aria-label':h[1]});[['p','正常'],['f','異常'],['s','略過']].forEach(([c,t])=>{const b=btn(t,()=>{R.h=put(R.h,i,R.h[i]===c?'-':c);save();[...seg.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===R.h[i]))},c==='f'?'x':'');b.dataset.c=c;b.setAttribute('aria-pressed',R.h[i]===c);seg.append(b)});
+  const count=el('span',{class:'dim small'}),fill=btn('',()=>{R.h=R.h.replace(/-/g,'p');save();paint()}),segs=[];
+  const paint=()=>{const n=[...R.h].filter(c=>c==='-').length;count.textContent=`第 3 步，已選 ${HANDS.length-n}／${HANDS.length}`;fill.textContent=`沒選的 ${n} 項都正常`;fill.hidden=!n;
+    segs.forEach((seg,i)=>[...seg.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===R.h[i])))};
+  show(el('div',{class:'bar'},btn('返回',home,'text'),count),el('h1',{},'手動測試'),el('p',{class:'dim',style:'margin:8px 0 16px'},'每一項實際試過再點結果。有問題的點「異常」，其他沒問題的可以在最下面一次選完。'),
+    HANDS.map((h,i)=>{const seg=el('div',{class:'seg',role:'group','aria-label':h[1]});[['p','正常'],['f','異常'],['s','略過']].forEach(([c,t])=>{const b=btn(t,()=>{R.h=put(R.h,i,R.h[i]===c?'-':c);save();paint()},c==='f'?'x':'');b.dataset.c=c;seg.append(b)});segs.push(seg);
       return el('div',{class:'row'},el('span',{},h[1],el('small',{},h[2])),seg)}),
-    el('div',{class:'acts',style:'margin-top:20px'},btn('下一步：外觀與設定',looks,'main')));
+    el('div',{class:'acts',style:'margin-top:20px'},fill),
+    el('div',{class:'acts',style:'margin-top:12px'},btn('下一步：外觀和電池',looks,'main')));paint();
 }
+const HINT={glass:'斜著看有沒有刮痕、裂痕',frame:'四個邊和四個角',back:'背面有沒有刮、有沒有裂',lensg:'鏡頭上面那片玻璃',water:'SIM 卡槽裡的小貼紙，白色是正常',parts:'設定 > 一般 > 關於本機',lock:'設定最上面沒有客人的名字，才算已關閉',batt:'設定 > 電池 > 電池健康度，顯示「未知零件」選非原廠'};
 function looks(){
-  const f=(t,n)=>el('label',{class:'f'},t,n),inp=(k,a)=>{const n=el(k==='note'?'textarea':'input',{id:k,...a,oninput:e=>{let v=e.target.value;if(k==='bat'){v=v.replace(/\D/g,'').slice(0,3);if(+v>100)v='100';e.target.value=v}R[k]=v;save()}});n.value=R[k];return n};
-  show(el('div',{class:'bar'},btn('返回',home,'text')),el('h1',{},'外觀與設定'),el('p',{class:'dim',style:'margin:8px 0 16px'},'零件紀錄在「設定 > 一般 > 關於本機」，電池在「設定 > 電池」。'),
-    FIELDS.map((x,i)=>{const s=el('select',{id:x[0],onchange:e=>{R.f[i]=+e.target.value;save()}},OPTS[x[2]].map((o,k)=>el('option',{value:k},o)));s.value=R.f[i];return f(x[1],s)}),
-    f('電池健康度 %',inp('bat',{inputmode:'numeric',placeholder:'例如 86'})),f('IMEI 或序號',inp('imei',{maxlength:20,autocapitalize:'characters',autocomplete:'off',placeholder:'選填'})),
+  const f=(t,n)=>el('label',{class:'f'},t,n),inp=(k,a)=>{const n=el(k==='note'?'textarea':'input',{id:k,...a,oninput:e=>{let v=e.target.value;if(k==='bat'){v=v.replace(/\D/g,'').slice(0,3);if(+v>100)v='100';e.target.value=v}R[k]=v;save();paint()}});n.value=R[k];return n};
+  const groups=[],miss=el('p',{class:'dim small',role:'status',style:'margin-top:20px'}),fill=btn('沒選的都良好',()=>{[0,1,2,3].forEach(i=>{if(!R.f[i])R.f[i]=1});save();paint()},'text');
+  const paint=()=>{groups.forEach((g,i)=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===R.f[i])));fill.hidden=![0,1,2,3].some(i=>!R.f[i]);
+    const m=[...FIELDS.filter((_,i)=>!R.f[i]).map(x=>x[1]),...(R.bat?[]:['電池健康度'])];miss.textContent=m.length?'還沒選：'+m.join('、'):'這一步都選好了。'};
+  const field=(x,i)=>{const g=el('div',{class:'opt',role:'group','aria-label':x[1],id:x[0]});OPTS[x[2]].forEach((o,k)=>{if(!k)return;const b=btn(o,()=>{R.f[i]=R.f[i]===k?0:k;save();paint()},WARN.includes(o)?'x':'');b.dataset.k=k;g.append(b)});groups[i]=g;
+    return el('div',{class:'fld'},el('span',{},el('b',{},x[1]),el('small',{},HINT[x[0]])),g)};
+  show(el('div',{class:'bar'},btn('返回',home,'text'),el('span',{class:'dim small'},'第 4 步')),el('h1',{},'外觀和電池'),
+    el('div',{class:'bar',style:'margin-top:12px'},el('h2',{style:'margin:0'},'外觀'),fill),el('p',{class:'dim small',style:'margin-bottom:8px'},'正常距離看不到刮傷、磕傷，才選「良好」。'),
+    FIELDS.slice(0,4).map(field),
+    el('h2',{},'進設定查'),FIELDS.slice(4).map((x,i)=>field(x,i+4)),
+    el('div',{class:'fld'},el('label',{class:'f',style:'border:0;min-height:0'},el('span',{},el('b',{},'電池健康度 %'),el('small',{},'設定 > 電池 > 電池健康度，照畫面上的數字填')),inp('bat',{inputmode:'numeric',placeholder:'例如 86',style:'flex:none;width:112px;font-size:1.2rem;font-weight:600'}))),
+    el('h2',{},'紀錄'),f('IMEI 或序號',inp('imei',{maxlength:20,autocapitalize:'characters',autocomplete:'off',placeholder:'選填'})),
     f('門市',(()=>{const s=el('select',{id:'store',onchange:e=>{R.store=+e.target.value;save()}},STORES.map((o,k)=>el('option',{value:k},o[0])));s.value=R.store;return s})()),f('檢測人員',inp('staff',{maxlength:20,placeholder:'選填'})),
     el('label',{for:'note',style:'display:block;border-top:1px solid var(--line);padding:12px 0 6px'},'備註'),inp('note',{maxlength:80,placeholder:'選填，80 字內'}),
-    el('div',{class:'acts',style:'margin-top:20px'},btn('看報告和收購報價',report,'main')));
+    miss,el('div',{class:'acts',style:'margin-top:8px'},btn('看報告和收購報價',report,'main')));paint();
 }
 
 /* ---------- 收購報價（只放給客人看的報價） ---------- */
@@ -2679,8 +2703,9 @@ function quote(r){
   if(['rear','front'].some(id=>S(id)==='f'&&!dot(id))||F('lensg')===4)broken.push('鏡頭異常');
   const small=[];if(S('speaker')==='f')small.push('喇叭異常');if(H('charge')==='f')small.push('充電異常');
   const known=new Set(['pixel','grid','multi','rear','front','speaker']);
-  CHECKS.forEach((c,i)=>{if(r.s[i]==='f'&&!known.has(c[0]))ask.push(c[1]+'異常')});
-  HANDS.forEach((h,i)=>{if(r.h[i]==='f'&&h[0]!=='charge')ask.push(h[1]+'異常')});
+  const ab=t=>t+(/[A-Za-z]$/.test(t)?' ':'')+'異常';
+  CHECKS.forEach((c,i)=>{if(r.s[i]==='f'&&!known.has(c[0]))ask.push(ab(c[1]))});
+  HANDS.forEach((h,i)=>{if(r.h[i]==='f'&&h[0]!=='charge')ask.push(ab(h[1]))});
   if(F('water')===2)ask.push('進水標示變紅');
   if(F('frame')===3||F('back')===3)ask.push('機身有明顯碰撞');if(F('lensg')===3)ask.push('鏡頭玻璃有明顯刮傷');
   if(F('parts')===3&&F('batt')!==2)ask.push('有無法辨識的零件');
@@ -2703,7 +2728,8 @@ function offer(r){
     q.skip.length?el('p',{class:'fail small'},'還沒測：'+q.skip.join('、')+'。測完價格可能會變。'):null,
     q.atSite?el('p',{class:'small'},'這是官網收購價，適用台灣公司貨、盒子和配件齊全。'):null,
     el('p',{class:'dim small'},`報價日期 ${PRICE_DATE.replace(/-0?/g,'/')}，實際金額以門市當天檢測為準。`));
-  if(q.state==='miss')return el('div',{class:'no'},box('收購報價',el('p',{},'還差：'+q.why.join('、')),el('p',{class:'dim small'},'補齊後就會出現報價。')));
+  if(q.state==='miss'){const go=[];if(r===R){if(!r.model||!r.cap)go.push(['選機型容量',home]);if(r.s.includes('-'))go.push(['自動檢測',()=>run(CHECKS.map((_,i)=>i).filter(i=>R.s[i]==='-'))]);if(r.h.includes('-'))go.push(['手動測試',hands]);if(r.f.includes(0)||!r.bat)go.push(['外觀和電池',looks])}
+    return el('div',{class:'no'},box('收購報價',el('p',{},'還差：'+q.why.join('、')),el('p',{class:'dim small'},'補齊後就會出現報價。'),go.length?el('div',{class:'acts'},go.map(([t,fn])=>btn('去補'+t,fn))):null))}
   return box(q.state==='stop'?'還不能報價':'請門市另外報價',el('p',{},q.why.join('、')));
 }
 
@@ -2727,7 +2753,8 @@ function report(){
   const box=el('div',{id:'qr'}),link=location.origin+location.pathname+'#r='+enc(R);let ok=true;
   try{const q=qrcode(0,'L');q.addData(link);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});box.firstChild.setAttribute('aria-label','驗機結果 QR Code')}catch{ok=false}
   show(el('div',{class:'bar no'},btn('返回',home,'text'),btn('列印',()=>print(),'text')),sheet(R),
-    el('div',{class:'no',style:'margin-top:24px'},el('h2',{},'存到店裡'),el('p',{class:'dim',style:'margin-bottom:14px'},ok?'用店裡的手機掃這個 QR，會打開同一份報告，可以列印或存成 PDF。資料只在 QR 裡，不會上傳。':'內容太長，做不成 QR。請縮短備註，或直接按列印。'),ok?box:null));
+    el('div',{class:'no',style:'margin-top:24px'},el('h2',{},'存到店裡'),el('p',{class:'dim',style:'margin-bottom:14px'},ok?'用店裡的手機掃這個 QR，會打開同一份報告，可以列印或存成 PDF。資料只在 QR 裡，不會上傳。':'內容太長，做不成 QR。請縮短備註，或直接按列印。'),ok?box:null),
+    el('div',{class:'acts no',style:'margin-top:24px'},btn('返回修改',home),btn('清除，驗下一支',clearAsk,'bad')));
 }
 function viewer(r){show(el('div',{class:'bar no'},el('span',{class:'dim small'},'從驗機手機掃進來的報告'),btn('列印或存成 PDF',()=>print(),'main')),el('div',{style:'height:16px',class:'no'}),sheet(r));document.body.classList.add('wide')}
 function route(){const m=location.hash.match(/^#r=([\w-]+)$/);if(m){let r=null;try{r=clean(dec(m[1]))}catch{}if(r)return viewer(r);return show(el('div',{class:'stage'},el('h1',{},'這個報告打不開'),el('p',{class:'dim'},'QR 可能沒有掃完整，請回到驗機的手機重新掃一次。')))}home()}
