@@ -39,7 +39,7 @@ select,input,textarea{background:var(--soft);border:0;border-radius:10px;min-hei
 @media(max-width:400px){.seg{flex-basis:186px}}
 @media print{:root{color-scheme:light}@page{size:A4;margin:14mm}body{font-size:10.5pt}.no{display:none!important}#app{padding:0;max-width:none}.line{padding:3px 0;font-size:10pt}h1{font-size:20pt}.cols{columns:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.paper{margin:20px 0 4px}.paper canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in}.wide .paper canvas{max-width:560px}.pz canvas{width:min(240vw,1588px);margin:0 auto}details.all>summary{font-weight:400;color:var(--dim);font-size:.92rem;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.steps{margin-top:16px}.steps .in{padding-left:44px}.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;border:2px solid var(--line);color:var(--dim)}.num.now{border-color:var(--a);background:var(--a);color:var(--on)}.num.ok{border-color:var(--good);background:var(--good);color:var(--on)}.num.bad{border-color:var(--bad);background:var(--bad);color:var(--on)}.grow{flex:1}.fld{border-top:1px solid var(--line);padding:12px 0}.fld small{display:block;color:var(--dim);font-size:.88rem;font-weight:400}.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.opt button{min-height:46px;font-weight:500;font-size:.95rem;padding:4px 8px}.opt button[aria-pressed=true]{background:var(--a);color:var(--on)}.opt button.x[aria-pressed=true]{background:var(--bad)}.offer .acts{flex-wrap:wrap;margin-top:10px}.offer .acts button{background:var(--bg);min-height:44px}.offer{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}.offer h2{margin:0}.price{font-size:2.2rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}@media print{@page{size:A4;margin:10mm}html,body{height:auto}#app{display:block;min-height:0}#app>*:not(.paper){display:none!important}.zoom{display:none!important}.paper{margin:0}.paper canvas{margin:0 auto;border:0;border-radius:0;width:auto;height:262mm;max-width:100%}.offer{border:1px solid #999;background:none;break-inside:avoid;padding:8px 12px;margin:10px 0}.price{font-size:18pt}.line{padding:2px 0}.cols section{margin-bottom:10px}.sheet h1{margin-top:8px!important}}
+.paper{margin:20px 0 4px}.paper canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:zoom-in}.wide .paper canvas{max-width:560px}.pz canvas{width:min(240vw,1588px);margin:0 auto}details.all>summary{font-weight:400;color:var(--dim);font-size:.92rem;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.deal{margin-top:10px;border-top:1px solid var(--line)}.deal small{display:block;color:var(--dim);font-size:.88rem;font-weight:400}.deal input{flex:none;width:130px;font-size:1.15rem;font-weight:600;text-align:right;border:1.5px solid var(--a);border-radius:10px;padding:8px 10px;background:var(--bg)}.steps{margin-top:16px}.steps .in{padding-left:44px}.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;border:2px solid var(--line);color:var(--dim)}.num.now{border-color:var(--a);background:var(--a);color:var(--on)}.num.ok{border-color:var(--good);background:var(--good);color:var(--on)}.num.bad{border-color:var(--bad);background:var(--bad);color:var(--on)}.grow{flex:1}.fld{border-top:1px solid var(--line);padding:12px 0}.fld small{display:block;color:var(--dim);font-size:.88rem;font-weight:400}.opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.opt button{min-height:46px;font-weight:500;font-size:.95rem;padding:4px 8px}.opt button[aria-pressed=true]{background:var(--a);color:var(--on)}.opt button.x[aria-pressed=true]{background:var(--bad)}.offer .acts{flex-wrap:wrap;margin-top:10px}.offer .acts button{background:var(--bg);min-height:44px}.offer{background:var(--soft);border-radius:12px;padding:14px 16px;margin:16px 0}.offer h2{margin:0}.price{font-size:2.2rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}@media print{@page{size:A4;margin:10mm}html,body{height:auto}#app{display:block;min-height:0}#app>*:not(.paper){display:none!important}.zoom{display:none!important}.paper{margin:0}.paper canvas{margin:0 auto;border:0;border-radius:0;width:auto;height:262mm;max-width:100%}.offer{border:1px solid #999;background:none;break-inside:avoid;padding:8px 12px;margin:10px 0}.price{font-size:18pt}.line{padding:2px 0}.cols section{margin-bottom:10px}.sheet h1{margin-top:8px!important}}
 </style></head><body><main id="app"><noscript>請開啟 JavaScript。</noscript></main>
 <script>
 //---------------------------------------------------------------------
@@ -2385,14 +2385,14 @@ const btn=(text,fn,cls='')=>el('button',{type:'button',class:cls,onclick:fn},tex
 
 /* ---------- 紀錄 ---------- */
 const KEY='mla-webcheck-1';
-const fresh=()=>({v:1,t:Date.now(),model:'',cap:'',s:'-'.repeat(CHECKS.length),h:'-'.repeat(HANDS.length),d:{},f:FIELDS.map(()=>0),bat:'',imei:'',note:'',store:1,staff:''});
+const fresh=()=>({v:1,t:Date.now(),model:'',cap:'',s:'-'.repeat(CHECKS.length),h:'-'.repeat(HANDS.length),d:{},f:FIELDS.map(()=>0),bat:'',imei:'',note:'',store:1,staff:'',deal:'',dk:''});
 let R=fresh();
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1&&Date.now()-o.t<864e5)R={...R,...o}}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch{}};
 const put=(s,i,c)=>s.slice(0,i)+c+s.slice(i+1);
 const count=(r,c)=>[...r.s,...r.h].filter(x=>x===c).length;
-const pack=r=>[1,Math.round(r.t/6e4),r.model.replace('iPhone ','~'),r.cap,r.s,r.h,r.f.join(''),r.bat,r.imei,r.note,r.store,r.staff,...CHECKS.map((c,i)=>r.d[c[0]]&&(r.s[i]==='f'||/疑似|沒測|沒看|只看/.test(r.d[c[0]]))?[i,r.d[c[0]]]:null).filter(Boolean)];
-const unpack=a=>({v:a[0],t:a[1]*6e4,model:String(a[2]).replace('~','iPhone '),cap:a[3],s:a[4],h:a[5],f:[...String(a[6])].map(Number),bat:a[7],imei:a[8],note:a[9],store:a[10],staff:a[11],d:Object.fromEntries(a.slice(12).filter(x=>CHECKS[x?.[0]]).map(x=>[CHECKS[x[0]][0],x[1]]))});
+const pack=r=>[1,Math.round(r.t/6e4),r.model.replace('iPhone ','~'),r.cap,r.s,r.h,r.f.join(''),r.bat,r.imei,r.note,r.store,r.staff,...CHECKS.map((c,i)=>r.d[c[0]]&&(r.s[i]==='f'||/疑似|沒測|沒看|只看/.test(r.d[c[0]]))?[i,r.d[c[0]]]:null).filter(Boolean),...(+r.deal?[+r.deal]:[])];
+const unpack=a=>({v:a[0],t:a[1]*6e4,model:String(a[2]).replace('~','iPhone '),cap:a[3],s:a[4],h:a[5],f:[...String(a[6])].map(Number),bat:a[7],imei:a[8],note:a[9],store:a[10],staff:a[11],deal:String(a.slice(12).find(x=>typeof x==='number')||''),d:Object.fromEntries(a.slice(12).filter(x=>CHECKS[x?.[0]]).map(x=>[CHECKS[x[0]][0],x[1]]))});
 const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(pack(o)));let s='';for(const c of b)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=s=>unpack(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));
 // 掃進來的資料可能被改過，只收格式正確的欄位；畫面一律用純文字顯示。
@@ -2401,7 +2401,7 @@ function clean(o){
   const codes=(x,n)=>typeof x==='string'?[...x.padEnd(n,'-').slice(0,n)].map(c=>LABEL[c]?c:'-').join(''):'-'.repeat(n);
   r.t=Number.isFinite(o.t)?o.t:0;r.model=str(o.model,40);r.cap=str(o.cap,10);r.s=codes(o.s,CHECKS.length);r.h=codes(o.h,HANDS.length);
   for(const[k,v]of Object.entries(o.d||{}))if(CHECKS.some(c=>c[0]===k))r.d[k]=str(v,120);
-  r.f=FIELDS.map((f,i)=>OPTS[f[2]][o.f?.[i]]?o.f[i]:0);r.bat=str(o.bat,3);r.imei=str(o.imei,20);r.note=str(o.note,120);r.store=STORES[o.store]?o.store:0;r.staff=str(o.staff,20);return r}
+  r.f=FIELDS.map((f,i)=>OPTS[f[2]][o.f?.[i]]?o.f[i]:0);r.bat=str(o.bat,3);r.imei=str(o.imei,20);r.note=str(o.note,120);r.store=STORES[o.store]?o.store:0;r.staff=str(o.staff,20);r.deal=/^[1-9]\d{0,5}$/.test(o.deal)?o.deal:'';return r}
 
 /* ---------- 首頁 ---------- */
 let stopNow=null;
@@ -2722,15 +2722,25 @@ function quote(r){
   const site=i===0&&bat>=100&&SITE[r.model]?.[r.cap.replace(' GB','').replace(' TB','T')]||0,atSite=site>price;if(atSite)price=site;
   return price>=500?{state:'ok',price,atSite,note:[...note,`電池 ${bat}%`],skip}:{state:'ask',why:note};
 }
+const money=n=>'NT$ '+Number(n).toLocaleString('en-US');
+// 成交金額：系統報價可以現場調整；機況改了、報價變了，就清掉重來
+const dealOf=(r,q)=>(q.state==='ok'||q.state==='ask')&&+r.deal?+r.deal:0;
+function dealInput(q){
+  const i=el('input',{id:'deal',inputmode:'numeric',maxlength:6,placeholder:q.state==='ok'?String(q.price):'金額',oninput:e=>{e.target.value=e.target.value.replace(/\D/g,'')},onchange:e=>{const v=e.target.value.replace(/^0+/,'');R.deal=q.state==='ok'&&+v===q.price?'':v;save();report()}});i.value=R.deal;
+  return el('div',{class:'no deal'},el('label',{class:'f',style:'border:0'},el('span',{},el('b',{},'成交金額'),el('small',{},q.state==='ok'?'客人有爭取或機況有異動，在這裡改':'老闆報價之後，在這裡填')),i),
+    R.deal?el('div',{style:'margin:-4px 0 4px'},btn(q.state==='ok'?'改回系統報價':'清掉金額',()=>{R.deal='';save();report()},'text')):null);
+}
 function offer(r){
-  const q=quote(r),box=(t,...k)=>el('section',{class:'offer'},el('h2',{},t),k);
-  if(q.state==='ok')return box('收購報價',el('p',{class:'price'},'NT$ '+q.price.toLocaleString('en-US')),el('p',{},q.note.join('、')),
+  const q=quote(r),d=dealOf(r,q),box=(t,...k)=>el('section',{class:'offer'},el('h2',{},t),k);
+  if(q.state==='ok'){const ch=d&&d!==q.price;return box(ch?'成交金額':'收購報價',el('p',{class:'price'},money(ch?d:q.price)),
+    ch?el('p',{class:'small'},`現場調整過。系統報價 ${money(q.price)}，${d>q.price?'加':'減'} ${Math.abs(d-q.price).toLocaleString('en-US')}。`):null,el('p',{},q.note.join('、')),
     q.skip.length?el('p',{class:'fail small'},'還沒測：'+q.skip.join('、')+'。測完價格可能會變。'):null,
-    q.atSite?el('p',{class:'small'},'這是官網收購價，適用台灣公司貨、盒子和配件齊全。'):null,
-    el('p',{class:'dim small'},`報價日期 ${PRICE_DATE.replace(/-0?/g,'/')}，實際金額以門市當天檢測為準。`));
+    q.atSite&&!ch?el('p',{class:'small'},'這是官網收購價，適用台灣公司貨、盒子和配件齊全。'):null,
+    el('p',{class:'dim small'},`報價日期 ${PRICE_DATE.replace(/-0?/g,'/')}，實際金額以門市當天檢測為準。`),r===R?dealInput(q):null)}
   if(q.state==='miss'){const go=[];if(r===R){if(!r.model||!r.cap)go.push(['選機型容量',home]);if(r.s.includes('-'))go.push(['自動檢測',()=>run(CHECKS.map((_,i)=>i).filter(i=>R.s[i]==='-'))]);if(r.h.includes('-'))go.push(['手動測試',hands]);if(r.f.includes(0)||!r.bat)go.push(['外觀和電池',looks])}
     return el('div',{class:'no'},box('收購報價',el('p',{},'還差：'+q.why.join('、')),el('p',{class:'dim small'},'補齊後就會出現報價。'),go.length?el('div',{class:'acts'},go.map(([t,fn])=>btn('去補'+t,fn))):null))}
-  return box(q.state==='stop'?'還不能報價':'請門市另外報價',el('p',{},q.why.join('、')));
+  if(q.state==='ask')return box(d?'成交金額':'請門市另外報價',d?el('p',{class:'price'},money(d)):null,d?el('p',{class:'small'},'門市另外報價。'):null,el('p',{},q.why.join('、')),r===R?dealInput(q):null);
+  return box('還不能報價',el('p',{},q.why.join('、')));
 }
 
 /* ---------- 報告 ---------- */
@@ -2751,7 +2761,7 @@ function sheet(r){
 /* ---------- 一頁 A4：驗機報告、估價、收購單（賣方資料和讓渡內容現場手寫，網頁不存客人的個資） ---------- */
 function paper(r){
   const W=794,H=1123,S=2,M=36,CW=W-2*M,cv=el('canvas',{width:W*S,height:H*S}),g=cv.getContext('2d'),FF='system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif';
-  const INK='#171c26',DIM='#566070',BAD='#b3261e',GOOD='#167a4c',EDGE='#7d8590',SHADE='#f1f3f5',store=STORES[r.store],q=quote(r);
+  const INK='#171c26',DIM='#566070',BAD='#b3261e',GOOD='#167a4c',EDGE='#7d8590',SHADE='#f1f3f5',store=STORES[r.store],q=quote(r),deal=dealOf(r,q),ch=deal&&deal!==q.price,fin=deal||(q.state==='ok'?q.price:0);
   g.scale(S,S);g.fillStyle='#fff';g.fillRect(0,0,W,H);
   const font=(px,b)=>{g.font=`${b?700:400} ${px}px ${FF}`};
   const text=(t,x,y,{px=12,b=0,c=INK,a='left'}={})=>{font(px,b);g.fillStyle=c;g.textAlign=a;g.fillText(t,x,y)};
@@ -2778,15 +2788,15 @@ function paper(r){
   // 二、收購報價
   y+=8;const by=y,bh=96;box(M,by,CW,bh,SHADE);g.strokeStyle=INK;g.lineWidth=1.5;g.strokeRect(M,by,CW,bh);
   const lx=M+18,rx=M+300,rw=W-M-18-rx;g.fillStyle='#c5cad0';g.fillRect(rx-20,by+12,1,bh-24);
-  text('二、收購報價',lx,by+24,{px:11.5,b:1});
+  text('二、收購報價'+(q.state==='ok'&&ch?'（現場調整）':q.state==='ask'&&deal?'（門市另外報價）':''),lx,by+24,{px:11.5,b:1});
   if(q.state==='ok'){
-    text('NT$ '+q.price.toLocaleString('en-US'),lx,by+66,{px:38,b:1});text('報價日期 '+PRICE_DATE.replace(/-0?/g,'/'),lx,by+85,{px:10,c:DIM});
+    text(money(fin),lx,by+66,{px:38,b:1});text((ch?'系統報價 '+money(q.price)+'　':'')+'報價日期 '+PRICE_DATE.replace(/-0?/g,'/'),lx,by+85,{px:10,c:DIM});
     text('機況',rx,by+24,{px:10.5,c:DIM});let yy=para(q.note.join('、'),rx,by+44,rw,{px:13.5,b:1,max:2,lh:19});
     if(q.skip.length)yy=para('還沒測：'+q.skip.join('、')+'。測完價格可能會變。',rx,yy,rw,{px:10.5,c:BAD,max:1,lh:15});
-    if(q.atSite)yy=para('這是官網收購價，適用台灣公司貨、盒子和配件齊全。',rx,yy,rw,{px:10.5,max:1,lh:15});
+    if(q.atSite&&!ch)yy=para('這是官網收購價，適用台灣公司貨、盒子和配件齊全。',rx,yy,rw,{px:10.5,max:1,lh:15});
     para('實際金額以門市當天檢測為準。',rx,yy,rw,{px:10.5,c:DIM,max:1,lh:15});
   }else{
-    text(q.state==='stop'?'還不能報價':q.state==='ask'?'請門市另外報價':'檢測還沒完成',lx,by+64,{px:25,b:1});
+    if(deal)text(money(deal),lx,by+66,{px:38,b:1});else text(q.state==='stop'?'還不能報價':q.state==='ask'?'請門市另外報價':'檢測還沒完成',lx,by+64,{px:25,b:1});
     text(q.state==='miss'?'還差':'原因',rx,by+24,{px:10.5,c:DIM});para(q.why.join('、'),rx,by+42,rw,{px:11.5,b:1,max:3,lh:16});
   }
   y=by+bh+8;
@@ -2801,7 +2811,7 @@ function paper(r){
   fs.forEach((v,i)=>{const x=M+(i%3)*fw,yy=y+Math.floor(i/3)*rh;box(x,yy,fw,rh,v[2]===BAD?'#fbeceb':0);text(v[0],x+7,yy+15.5,{px:11.5});text(v[1],x+fw-7,yy+15.5,{px:11.5,b:v[2]===BAD,c:v[2],a:'right'})});
   y+=Math.ceil(fs.length/3)*rh;
   // 異常說明和備註：看剩下多少位置，放不下就縮短
-  const FIXED=21+32*3+6+21+34+60+6+50+6+54+28+34,room=H-36-FIXED-y-6,why=bad.filter(v=>v[2]).map(v=>v[0]+'（'+v[2]+'）').join('；');
+  const FIXED=21+32*2+6+21+34+60+6+50+6+54+28+34,room=H-36-FIXED-y-6,why=bad.filter(v=>v[2]).map(v=>v[0]+'（'+v[2]+'）').join('；');
   let lines=Math.max(0,Math.floor((room-10)/14));const wl=why?Math.min(4,wrap('異常說明：'+why,CW-16,10.5).length,lines):0;lines-=wl;const nl=r.note?Math.min(2,wrap('備註：'+r.note,CW-16,10.5).length,lines):0;
   if(wl+nl){const h=(wl+nl)*14+10;box(M,y,CW,h);let yy=y+15;if(wl)yy=para('異常說明：'+why,M+8,yy,CW-16,{px:10.5,max:wl,lh:14,c:BAD});if(nl)para('備註：'+r.note,M+8,yy,CW-16,{px:10.5,max:nl,lh:14});y+=h}
   cv.dataset.end=Math.round(y);
@@ -2809,15 +2819,15 @@ function paper(r){
   y=H-36-FIXED;y=band('五、賣方資料（請本人填寫，每一欄都要填）',y);const hw=94,dw=CW/2-hw;
   y=row(y,32,[['h',hw,'姓名'],['d',dw,''],['h',hw,'聯絡電話'],['d',dw,'']]);
   y=row(y,32,[['h',hw,'身分證字號'],['d',dw,''],['h',hw,'出生年月日'],['d',dw,'']]);
-  y=row(y,32,[['h',hw,'住址'],['d',CW-hw,'']]);
   // 六、讓渡內容
   y=band('六、讓渡內容',y+6);
-  row(y,34,[['h',hw,'成交金額'],['d',250,''],['d',CW-hw-250,'']]);text('新台幣',M+hw+8,y+22,{px:12.5,b:1});text('元',M+hw+228,y+22,{px:12.5,b:1});
-  tick('轉帳，末五碼',tick('現金，已點清',M+hw+262,y+22)+6,y+22);y+=34;
+  const CN=n=>{const D='零壹貳參肆伍陸柒捌玖',U=['仟','佰','拾',''],part=k=>{let o='',z=0;[...String(k).padStart(4,'0')].forEach((c,i)=>{if(+c){if(z&&o)o+='零';o+=D[c]+U[i];z=0}else z=1});return o},hi=Math.floor(n/1e4),lo=n%1e4;return(hi?part(hi)+'萬':'')+(lo?(hi&&lo<1000?'零':'')+part(lo):'')};
+  row(y,34,[['h',hw,'成交金額'],['d',170,''],['d',196,fin?CN(fin)+'元整':'',{px:11.5}],['d',CW-hw-366,'']]);text('新台幣',M+hw+8,y+22,{px:12.5,b:1});text('元',M+hw+162,y+22,{px:12.5,b:1,a:'right'});if(fin)text(fin.toLocaleString('en-US'),M+hw+142,y+22,{px:14,b:1,a:'right'});
+  tick('轉帳，末五碼',tick('現金，已點清',M+hw+374,y+22)-4,y+22);y+=34;
   box(M,y,CW,60);let sy=y+16;['這台手機是我本人所有，不是贓物或遺失物，也沒有抵押、租用或分期糾紛；如有不實，我願意退還全部價金並負法律責任。','我已備份並清除資料、登出 Apple 帳號，也同意店家再次清除。','檢測結果和金額我都看過並同意，手機和價金已當面點交。'].forEach((s,i)=>{text(i+1+'.',M+8,sy,{px:10.5});sy=para(s,M+22,sy,CW-32,{px:10.5,lh:14.5,max:2})});y+=60;
   // 個人資料告知
   y+=6;box(M,y,CW,50);text('個人資料告知',M+8,y+14,{px:9.5,b:1});
-  para('　　　　　　　'+SHOP+store[0]+'為核對身分、保存買賣紀錄和配合警方依法查贓，蒐集您的姓名、身分證字號、出生年月日、電話、住址（如影印證件，含證件影本）。資料在台灣使用，自簽署日起保存 5 年，只供本店使用及依法提供警察、檢察機關或法院，不作行銷，期滿銷毀。您可向本店要求查詢、閱覽、複製、更正、停止使用或刪除，依法須保存的除外。如不提供，本店無法收購。',M+8,y+14,CW-16,{px:9.5,lh:12.5,max:3,c:INK});y+=50;
+  para('　　　　　　　'+SHOP+store[0]+'為核對身分、保存買賣紀錄和配合警方依法查贓，蒐集您的姓名、身分證字號、出生年月日、電話（如影印證件，含證件影本）。資料在台灣使用，自簽署日起保存 5 年，只供本店使用及依法提供警察、檢察機關或法院，不作行銷，期滿銷毀。您可向本店要求查詢、閱覽、複製、更正、停止使用或刪除，依法須保存的除外。如不提供，本店無法收購。',M+8,y+14,CW-16,{px:9.5,lh:12.5,max:3,c:INK});y+=50;
   // 簽名
   y=row(y+6,54,[['h',hw,'賣方簽名'],['d',dw,''],['h',hw,'店員簽名'],['d',dw,'']]);
   y=row(y,28,[['h',hw,'家長簽名'],['d',dw,''],['d',CW/2,'賣方未滿 18 歲時，要法定代理人同意並簽名',{px:10.5,c:DIM}]]);
@@ -2849,6 +2859,7 @@ function paperBox(r){
     el('div',{class:'acts no',style:'margin-top:12px'},btn('存成 PDF',save,'main'),btn('列印',()=>print())),say);
 }
 function report(){
+  const q0=quote(R),dk=q0.state+(q0.price||'');if(R.dk!==dk){R.deal='';R.dk=dk;save()}
   if(!R.t||count(R,'-')===CHECKS.length+HANDS.length)R.t=Date.now();save();
   const box=el('div',{id:'qr'}),link=location.origin+location.pathname+'#r='+enc(R);let ok=true;
   try{const q=qrcode(0,'L');q.addData(link);q.make();box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});box.firstChild.setAttribute('aria-label','驗機結果 QR Code')}catch{ok=false}
